@@ -92,12 +92,21 @@ lib/remote-datasource-fetchers.ts  # Fetchers backing those datasources
 lib/glu-datasources.ts          # GLU events and people datasources
 lib/glu-programs.ts             # Academic programs from Drupal
 lib/locales.ts                  # The locales the site serves
+cacheHandler.mjs                # Next.js cache handler (see "Caching" below)
 proxy.ts                        # Locale routing (never touches /p1 or auth)
 i18n/                           # Translation glossary, see i18n/README.md
 scripts/                        # Admin scripts against the P1 API (see below)
 stories/                        # Storybook stories
 puck.config.tsx                 # Puck editor configuration — block registry & categories
 ```
+
+## Caching
+
+The site uses Pantheon's Next.js cache handler ([`@pantheon-systems/nextjs-cache-handler`](https://www.npmjs.com/package/@pantheon-systems/nextjs-cache-handler)),
+wired in through `cacheHandler.mjs` and `next.config.mjs`. On Pantheon hosting, revalidating a
+page, as the editor does when a page goes live, also purges the CDN. Anywhere else, including
+local development, it falls back to a file cache, mostly under `.next/cache/`; build metadata goes
+to `.cache/`.
 
 ## Customizing
 

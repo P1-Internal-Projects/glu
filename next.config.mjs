@@ -3,6 +3,9 @@ const require = createRequire(import.meta.url);
 
 export default {
   reactStrictMode: true,
+  // Keep the cache handler out of transpilePackages: it breaks the handler's edge-runtime entry.
+  cacheHandler: require.resolve("./cacheHandler.mjs"),
+  cacheMaxMemorySize: 0,
   experimental: {
     optimizePackageImports: ["@pantheon-systems/puck-css"],
   },

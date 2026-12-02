@@ -37,7 +37,7 @@ function makeFetcherParams(
 }
 
 function getFetcher(id: string) {
-  const f = REMOTE_DATASOURCE_FETCHERS.find((f) => f.id === id);
+  const f = REMOTE_DATASOURCE_FETCHERS.find((candidate) => candidate.id === id);
   if (!f) throw new Error(`No fetcher with id "${id}"`);
   return f;
 }
