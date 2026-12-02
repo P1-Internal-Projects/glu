@@ -45,12 +45,14 @@
   --glu-shadow-xl: 0 16px 48px color-mix(in srgb, var(--glu-crimson) 20%, transparent);
 }
 
-/* Typography. next/font sets --font-heading and --font-body on <html>
-   (components/html-shell.tsx); these zero-specificity fallbacks cover anywhere
-   it doesn't, such as Storybook, without competing with it. */
-:where(:root) {
-  --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-body: Inter, 'Helvetica Neue', Arial, sans-serif;
+/* Typography. next/font loads GLU's two brand faces into --font-playfair and
+   --font-inter on <html> (components/html-shell.tsx). The roles below are what
+   components read and what a theme may repoint; the logo reads the brand faces
+   directly, so it never changes with a theme. The fallbacks cover anywhere
+   next/font doesn't run, such as Storybook. */
+:root {
+  --font-heading: var(--font-playfair, 'Playfair Display'), Georgia, 'Times New Roman', serif;
+  --font-body: var(--font-inter, Inter), 'Helvetica Neue', Arial, sans-serif;
 }
 
 /* Text set in the heading face takes the theme's heading treatment. Components
