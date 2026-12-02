@@ -89,7 +89,7 @@ function Pill({ children }: { children: React.ReactNode }) {
         textTransform: "uppercase",
         color: colors.crimson,
         backgroundColor: colors.rose,
-        borderRadius: radii.full,
+        borderRadius: radii.pill,
         padding: `${spacing[1]} ${spacing[3]}`,
         whiteSpace: "nowrap",
       }}
@@ -395,7 +395,7 @@ function DetailPanel({ item, panelId, onClose }: { item: ResolvedItem; panelId: 
                     fontWeight: typography.weightSemibold,
                     textDecoration: "none",
                     padding: `${spacing[3]} ${spacing[6]}`,
-                    borderRadius: radii.full,
+                    borderRadius: radii.pill,
                   }}
                 >
                   Apply to this program
@@ -535,7 +535,7 @@ export function GLUProgramCards({
                   fontWeight: typography.weightSemibold,
                   cursor: "pointer",
                   padding: `${spacing[2]} ${spacing[4]}`,
-                  borderRadius: radii.full,
+                  borderRadius: radii.pill,
                   border: `1px solid ${active ? colors.crimson : colors.border}`,
                   backgroundColor: active ? colors.crimson : colors.white,
                   color: active ? colors.white : colors.dark,

@@ -1,5 +1,6 @@
-import { Playfair_Display, Inter } from "next/font/google";
+import { Atkinson_Hyperlegible, Inter, Oswald, Playfair_Display, Space_Grotesk } from "next/font/google";
 import "../design-system/globals.css";
+import "../design-system/themes.css";
 
 /**
  * The document around every route. The site and the editor are separate root
@@ -8,15 +9,43 @@ import "../design-system/globals.css";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
-  variable: "--font-heading",
+  variable: "--font-playfair",
   display: "swap",
 });
 
 const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-body",
+  variable: "--font-inter",
   display: "swap",
 });
+
+// Faces used only by the demo themes (design-system/themes.css). Not preloaded:
+// the browser fetches one only when a theme that names it is switched on.
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+  preload: false,
+});
+
+const oswald = Oswald({
+  subsets: ["latin"],
+  variable: "--font-oswald",
+  display: "swap",
+  preload: false,
+});
+
+const atkinson = Atkinson_Hyperlegible({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-atkinson",
+  display: "swap",
+  preload: false,
+});
+
+const fontVariables = [playfair, inter, spaceGrotesk, oswald, atkinson]
+  .map((font) => font.variable)
+  .join(" ");
 
 export function HtmlShell({
   lang,
@@ -29,7 +58,13 @@ export function HtmlShell({
     // The font variables stay on <html>: design-system/globals.css resolves the
     // GLU font tokens at :root, and a wrapper element would put them out of scope
     // there, leaving every face silently falling back.
-    <html lang={lang} className={`${playfair.variable} ${inter.variable}`}>
+    // suppressHydrationWarning: the site's theme init script may set
+    // data-theme on <html> before React hydrates (components/theme-switcher.tsx).
+    <html
+      lang={lang}
+      className={fontVariables}
+      suppressHydrationWarning
+    >
       {/* Puck's canvas-preview iframe copies this document's <body> attributes
           onto its own iframe <body> (@puckeditor/core's CopyHostStyles
           syncAttributes()), so a class/attribute placed directly on <body>

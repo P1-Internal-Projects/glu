@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
-import { colors, typography } from "../../design-system/tokens";
+import { colors, palette, typography } from "../../design-system/tokens";
 
 const meta: Meta = { title: "Foundations/Color Contrast" };
 export default meta;
@@ -35,17 +35,17 @@ function blendOver(alpha: number, fgIsWhite: boolean, bgHex: string): string {
 
 /** Every fg/bg pairing actually used by a GLU component, traced back to its source file. */
 const PAIRINGS: { name: string; fg: string; bg: string; usage: string }[] = [
-  { name: "Dark on white", fg: colors.dark, bg: colors.white, usage: "Body text, H1–H6 (typography.tsx)" },
-  { name: "Crimson on white", fg: colors.crimson, bg: colors.white, usage: "Eyebrow, links, outline button (button.tsx, typography.tsx)" },
-  { name: "Muted on white", fg: colors.muted, bg: colors.white, usage: "Body muted variant, captions (typography.tsx)" },
-  { name: "Dark on off-white", fg: colors.dark, bg: colors.offWhite, usage: "Section/Card light backgrounds" },
-  { name: "Dark on light rose", fg: colors.dark, bg: colors.rose, usage: "GLUAccordion / GLUCardGrid rose variant" },
-  { name: "White on crimson", fg: colors.white, bg: colors.crimson, usage: "GLUHero / GLUNav heading & CTA text" },
-  { name: "White on crimson dark", fg: colors.white, bg: colors.crimsonDark, usage: "GLUNav mobile menu links (glu-nav.tsx)" },
-  { name: "Gold on crimson dark", fg: colors.gold, bg: colors.crimsonDark, usage: "GLUFooter column headings (glu-footer.tsx)" },
-  { name: "Dark on gold", fg: colors.dark, bg: colors.gold, usage: "Button primary variant (button.tsx)" },
-  { name: "Nav link (85% white) on crimson", fg: blendOver(0.85, true, colors.crimson), bg: colors.crimson, usage: "GLUNav desktop link default state" },
-  { name: "Footer link (70% white) on crimson dark", fg: blendOver(0.7, true, colors.crimsonDark), bg: colors.crimsonDark, usage: "GLUFooter column links (glu-footer.tsx)" },
+  { name: "Dark on white", fg: palette.dark, bg: palette.white, usage: "Body text, H1–H6 (typography.tsx)" },
+  { name: "Crimson on white", fg: palette.crimson, bg: palette.white, usage: "Eyebrow, links, outline button (button.tsx, typography.tsx)" },
+  { name: "Muted on white", fg: palette.muted, bg: palette.white, usage: "Body muted variant, captions (typography.tsx)" },
+  { name: "Dark on off-white", fg: palette.dark, bg: palette.offWhite, usage: "Section/Card light backgrounds" },
+  { name: "Dark on light rose", fg: palette.dark, bg: palette.rose, usage: "GLUAccordion / GLUCardGrid rose variant" },
+  { name: "White on crimson", fg: palette.white, bg: palette.crimson, usage: "GLUHero / GLUNav heading & CTA text" },
+  { name: "White on crimson dark", fg: palette.white, bg: palette.crimsonDark, usage: "GLUNav mobile menu links (glu-nav.tsx)" },
+  { name: "Gold on crimson dark", fg: palette.gold, bg: palette.crimsonDark, usage: "GLUFooter column headings (glu-footer.tsx)" },
+  { name: "Dark on gold", fg: palette.dark, bg: palette.gold, usage: "Button primary variant (button.tsx)" },
+  { name: "Nav link (85% white) on crimson", fg: blendOver(0.85, true, palette.crimson), bg: palette.crimson, usage: "GLUNav desktop link default state" },
+  { name: "Footer link (70% white) on crimson dark", fg: blendOver(0.7, true, palette.crimsonDark), bg: palette.crimsonDark, usage: "GLUFooter column links (glu-footer.tsx)" },
 ];
 
 export const ApprovedPairings: Story = {

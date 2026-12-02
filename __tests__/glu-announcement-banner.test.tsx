@@ -36,22 +36,22 @@ describe("GLUAnnouncementBanner", () => {
   });
 
   it("uses the variant's background unless one is chosen", () => {
-    expect(html({ variant: "weather" })).toContain("background-color:#6B0010");
-    expect(html({ variant: "weather", background: "gold" })).toContain("background-color:#C8922A");
+    expect(html({ variant: "weather" })).toContain("background-color:var(--glu-crimson-dark)");
+    expect(html({ variant: "weather", background: "gold" })).toContain("background-color:var(--glu-gold)");
   });
 
   it("renders the news variant's default rose background", () => {
-    expect(html({ variant: "news" })).toContain("background-color:#FDECEA");
+    expect(html({ variant: "news" })).toContain("background-color:var(--glu-rose)");
   });
 
   it("still renders rose for the legacy lightBlue stored value", () => {
     expect(html({ variant: "weather", background: "lightBlue" as GLUAnnouncementBannerProps["background"] })).toContain(
-      "background-color:#FDECEA",
+      "background-color:var(--glu-rose)",
     );
   });
 
   it("puts dark text on gold, where white would fail contrast", () => {
-    expect(html({ variant: "alert" })).toMatch(/background-color:#C8922A;color:#1A0505/);
+    expect(html({ variant: "alert" })).toMatch(/background-color:var\(--glu-gold\);color:var\(--glu-dark\)/);
   });
 
   it("drops the default icon for a custom one", () => {

@@ -30,7 +30,7 @@ export function Badge({ variant = "crimson", children, style }: BadgeProps) {
         fontWeight: typography.weightSemibold,
         letterSpacing: "0.05em",
         textTransform: "uppercase" as const,
-        borderRadius: radii.full,
+        borderRadius: radii.pill,
         lineHeight: 1,
         ...variantStyles[variant],
         ...style,

@@ -3,7 +3,7 @@
 import React from "react";
 import type { ComponentConfig } from "@puckeditor/core";
 import { Button } from "../../design-system/components/button";
-import { colors, layout, radii, spacing, typography } from "../../design-system/tokens";
+import { colors, layout, radii, spacing, typography, tint } from "../../design-system/tokens";
 import { buttonLabelAi, imageAi, linkAi } from "../../lib/ai-hints";
 
 /**
@@ -130,7 +130,7 @@ export function GLUEventHeader({
           style={{
             position: "absolute",
             inset: 0,
-            background: `linear-gradient(180deg, rgba(107,0,16,0.82) 0%, rgba(139,0,21,0.92) 100%)`,
+            background: `linear-gradient(180deg, ${tint(colors.crimsonDark, 0.82)} 0%, ${tint(colors.crimson, 0.92)} 100%)`,
           }}
         />
       )}
@@ -147,7 +147,7 @@ export function GLUEventHeader({
               textTransform: "uppercase",
               color: colors.gold,
               border: `1px solid ${colors.gold}`,
-              borderRadius: radii.full,
+              borderRadius: radii.pill,
               padding: `${spacing[1]} ${spacing[3]}`,
               margin: `0 0 ${spacing[5]}`,
             }}

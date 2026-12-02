@@ -4,7 +4,7 @@ import React from "react";
 import type { ComponentConfig } from "@puckeditor/core";
 import { Section } from "../../design-system/components/section";
 import { Container } from "../../design-system/components/container";
-import { colors, typography, spacing } from "../../design-system/tokens";
+import { colors, typography, spacing, tint } from "../../design-system/tokens";
 
 /** Canonical, current stored values. */
 export type GLUStatsBarBackground = "crimson" | "crimsonDark" | "gold" | "white";
@@ -30,7 +30,7 @@ const THEMES: Record<GLUStatsBarBackground, { bg: string; value: string; label: 
   crimson: { bg: colors.crimson, value: colors.gold, label: "rgba(255,255,255,0.8)", heading: colors.white, divider: "rgba(255,255,255,0.15)" },
   crimsonDark: { bg: colors.crimsonDark, value: colors.gold, label: "rgba(255,255,255,0.8)", heading: colors.white, divider: "rgba(255,255,255,0.15)" },
   // Dark text throughout: white on gold is about 2.6:1.
-  gold: { bg: colors.gold, value: colors.crimsonDark, label: colors.dark, heading: colors.dark, divider: "rgba(26,5,5,0.2)" },
+  gold: { bg: colors.gold, value: colors.crimsonDark, label: colors.dark, heading: colors.dark, divider: tint(colors.dark, 0.2) },
   white: { bg: colors.white, value: colors.crimson, label: colors.muted, heading: colors.muted, divider: colors.border },
 };
 
