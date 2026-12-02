@@ -60,11 +60,11 @@
   --p1-radius-sm: var(--glu-radius-sm);
   --p1-radius-card: var(--glu-radius-lg);            /* radii.lg — GLU cards are tighter than the library default */
   --p1-radius-xl: var(--glu-radius-2xl);
-  --p1-section-y: 5rem;                 /* layout.sectionPaddingY */
-  --p1-block-padding-block: 5rem;       /* every GLU section carries 5rem top and bottom */
-  --p1-block-padding-inline: 1.5rem;
-  --p1-container-default: 1200px;       /* layout.containerMax */
-  --p1-container-wide: 1200px;
+  --p1-section-y: calc(var(--glu-section-padding) * var(--glu-density));                 /* layout.sectionPaddingY */
+  --p1-block-padding-block: calc(var(--glu-section-padding) * var(--glu-density));       /* every GLU section carries 5rem top and bottom */
+  --p1-block-padding-inline: calc(1.5rem * var(--glu-density));
+  --p1-container-default: var(--glu-container-max);       /* layout.containerMax */
+  --p1-container-wide: var(--glu-container-max);
 
   /* Elevation, in GLU's crimson-tinted shadows */
   --p1-shadow-sm: var(--glu-shadow-sm);

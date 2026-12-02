@@ -68,7 +68,7 @@ function Chip({ label, value, onDark }: { label: string; value: string; onDark: 
         alignItems: "baseline",
         gap: spacing[2],
         padding: `${spacing[2]} ${spacing[3]}`,
-        borderRadius: radii.full,
+        borderRadius: radii.pill,
         fontFamily: typography.fontBody,
         fontSize: typography.sizeSm,
         backgroundColor: onDark ? "rgba(255,255,255,0.12)" : colors.rose,

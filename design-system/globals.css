@@ -28,7 +28,14 @@
   --glu-radius-lg: 0.5rem;
   --glu-radius-xl: 0.75rem;
   --glu-radius-2xl: 1rem;
+  --glu-radius-pill: 9999px;
   --glu-radius-full: 9999px;
+
+  /* Treatments a theme can change: overall spacing density, and how text set
+     in the heading face is cased and tracked. */
+  --glu-density: 1;
+  --glu-heading-case: none;
+  --glu-heading-tracking: normal;
 
   /* Shadows */
   /* Shadows are tinted with the brand colour, so they follow a theme's crimson. */
@@ -44,6 +51,14 @@
 :where(:root) {
   --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --font-body: Inter, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Text set in the heading face takes the theme's heading treatment. Components
+   set the face inline (fontFamily: typography.fontHeading), so this matches on
+   that; an element that sets its own case or tracking inline keeps it. */
+[style*="--font-heading"] {
+  text-transform: var(--glu-heading-case);
+  letter-spacing: var(--glu-heading-tracking);
 }
 
 *, *::before, *::after {

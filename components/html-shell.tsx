@@ -1,4 +1,4 @@
-import { Playfair_Display, Inter } from "next/font/google";
+import { Atkinson_Hyperlegible, Inter, Oswald, Playfair_Display, Space_Grotesk } from "next/font/google";
 import "../design-system/globals.css";
 import "../design-system/themes.css";
 
@@ -19,6 +19,34 @@ const inter = Inter({
   display: "swap",
 });
 
+// Faces used only by the demo themes (design-system/themes.css). Not preloaded:
+// the browser fetches one only when a theme that names it is switched on.
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+  preload: false,
+});
+
+const oswald = Oswald({
+  subsets: ["latin"],
+  variable: "--font-oswald",
+  display: "swap",
+  preload: false,
+});
+
+const atkinson = Atkinson_Hyperlegible({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-atkinson",
+  display: "swap",
+  preload: false,
+});
+
+const fontVariables = [playfair, inter, spaceGrotesk, oswald, atkinson]
+  .map((font) => font.variable)
+  .join(" ");
+
 export function HtmlShell({
   lang,
   children,
@@ -34,7 +62,7 @@ export function HtmlShell({
     // data-theme on <html> before React hydrates (components/theme-switcher.tsx).
     <html
       lang={lang}
-      className={`${playfair.variable} ${inter.variable}`}
+      className={fontVariables}
       suppressHydrationWarning
     >
       {/* Puck's canvas-preview iframe copies this document's <body> attributes

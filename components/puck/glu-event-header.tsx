@@ -147,7 +147,7 @@ export function GLUEventHeader({
               textTransform: "uppercase",
               color: colors.gold,
               border: `1px solid ${colors.gold}`,
-              borderRadius: radii.full,
+              borderRadius: radii.pill,
               padding: `${spacing[1]} ${spacing[3]}`,
               margin: `0 0 ${spacing[5]}`,
             }}

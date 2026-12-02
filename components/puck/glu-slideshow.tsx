@@ -282,7 +282,7 @@ export function GLUSlideshowComponent({ slides, autoPlay, interval, height }: GL
           letterSpacing: "0.08em",
           background: "rgba(0,0,0,0.3)",
           padding: `${spacing[1]} ${spacing[3]}`,
-          borderRadius: radii.full,
+          borderRadius: radii.pill,
           backdropFilter: "blur(4px)",
         }}
       >

@@ -324,7 +324,7 @@ function GLUAnnouncementBannerBody({
                 display: "inline-flex",
                 alignItems: "center",
                 padding: `${spacing[1]} ${spacing[3]}`,
-                borderRadius: radii.full,
+                borderRadius: radii.pill,
                 border: `1.5px solid ${fg}`,
                 color: fg,
                 fontSize: typography.sizeXs,

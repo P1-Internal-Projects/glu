@@ -80,22 +80,26 @@ export const typography = {
   lineHeightLoose: 2,
 } as const;
 
+/**
+ * The spacing scale, multiplied by --glu-density so a theme can make the whole
+ * site tighter or airier (1 = GLU as shipped). 0 and px stay literal.
+ */
 export const spacing = {
   px: "1px",
   0: "0",
-  1: "0.25rem",
-  2: "0.5rem",
-  3: "0.75rem",
-  4: "1rem",
-  5: "1.25rem",
-  6: "1.5rem",
-  8: "2rem",
-  10: "2.5rem",
-  12: "3rem",
-  16: "4rem",
-  20: "5rem",
-  24: "6rem",
-  32: "8rem",
+  1: "calc(0.25rem * var(--glu-density))",
+  2: "calc(0.5rem * var(--glu-density))",
+  3: "calc(0.75rem * var(--glu-density))",
+  4: "calc(1rem * var(--glu-density))",
+  5: "calc(1.25rem * var(--glu-density))",
+  6: "calc(1.5rem * var(--glu-density))",
+  8: "calc(2rem * var(--glu-density))",
+  10: "calc(2.5rem * var(--glu-density))",
+  12: "calc(3rem * var(--glu-density))",
+  16: "calc(4rem * var(--glu-density))",
+  20: "calc(5rem * var(--glu-density))",
+  24: "calc(6rem * var(--glu-density))",
+  32: "calc(8rem * var(--glu-density))",
 } as const;
 
 export const radii = {
@@ -105,6 +109,9 @@ export const radii = {
   lg: "var(--glu-radius-lg)",
   xl: "var(--glu-radius-xl)",
   "2xl": "var(--glu-radius-2xl)",
+  // Pill-shaped controls (buttons, chips, badges); a theme may square them off
+  // while `full` keeps avatars, dots and icon buttons circular.
+  pill: "var(--glu-radius-pill)",
   full: "var(--glu-radius-full)",
 } as const;
 
@@ -124,8 +131,8 @@ export const breakpoints = {
 } as const;
 
 export const layout = {
-  containerMax: "1200px",
-  sectionPaddingY: "5rem",
+  containerMax: "var(--glu-container-max)",
+  sectionPaddingY: "calc(var(--glu-section-padding) * var(--glu-density))",
   sectionPaddingYSm: "3rem",
   navHeight: "72px",
 } as const;
