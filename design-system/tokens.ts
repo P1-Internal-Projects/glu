@@ -1,4 +1,13 @@
-export const colors = {
+/**
+ * GLU's brand palette as shipped: the literal values behind the default theme.
+ * Components never read these. They read `colors` below, whose entries are CSS
+ * variables, so a theme (a `[data-theme]` block in design-system/themes.css)
+ * can repoint every colour on the site without touching a component. Use
+ * `palette` only where a real hex value is required, e.g. contrast maths in
+ * the Storybook foundations. design-system/globals.css declares the same values
+ * at :root, and a test keeps the two in step.
+ */
+export const palette = {
   crimson: "#8B0015",    // Deep collegiate crimson (nav, footer, dark sections)
   crimsonDark: "#6B0010",
   crimsonLight: "#B22030",
@@ -16,9 +25,39 @@ export const colors = {
   success: "#1a7a4a",
 } as const;
 
+/** The palette as CSS variables: what components read, and what themes override. */
+export const colors = {
+  crimson: "var(--glu-crimson)",
+  crimsonDark: "var(--glu-crimson-dark)",
+  crimsonLight: "var(--glu-crimson-light)",
+  accentRed: "var(--glu-accent-red)",
+  gold: "var(--glu-gold)",
+  goldDark: "var(--glu-gold-dark)",
+  goldLight: "var(--glu-gold-light)",
+  white: "var(--glu-white)",
+  offWhite: "var(--glu-off-white)",
+  rose: "var(--glu-rose)",
+  dark: "var(--glu-dark)",
+  muted: "var(--glu-muted)",
+  border: "var(--glu-border)",
+  error: "var(--glu-error)",
+  success: "var(--glu-success)",
+} as const satisfies Record<keyof typeof palette, string>;
+
+/**
+ * A token colour at a given opacity, for overlays and tints. It goes through
+ * color-mix so the tint follows the active theme; an rgba() literal would pin
+ * the default palette.
+ */
+export function tint(color: string, alpha: number): string {
+  return `color-mix(in srgb, ${color} ${Math.round(alpha * 1000) / 10}%, transparent)`;
+}
+
 export const typography = {
-  fontHeading: "'Playfair Display', Georgia, 'Times New Roman', serif",
-  fontBody: "Inter, 'Helvetica Neue', Arial, sans-serif",
+  // The faces are loaded by next/font in components/html-shell.tsx, which sets
+  // these variables on <html>; a theme may repoint them.
+  fontHeading: "var(--font-heading)",
+  fontBody: "var(--font-body)",
   fontMono: "'Fira Code', 'Courier New', monospace",
   sizeXs: "0.75rem",
   sizeSm: "0.875rem",
@@ -61,19 +100,19 @@ export const spacing = {
 
 export const radii = {
   none: "0",
-  sm: "0.25rem",
-  md: "0.375rem",
-  lg: "0.5rem",
-  xl: "0.75rem",
-  "2xl": "1rem",
-  full: "9999px",
+  sm: "var(--glu-radius-sm)",
+  md: "var(--glu-radius-md)",
+  lg: "var(--glu-radius-lg)",
+  xl: "var(--glu-radius-xl)",
+  "2xl": "var(--glu-radius-2xl)",
+  full: "var(--glu-radius-full)",
 } as const;
 
 export const shadows = {
-  sm: "0 1px 3px rgba(139,0,21,0.08)",
-  md: "0 4px 12px rgba(139,0,21,0.12)",
-  lg: "0 8px 24px rgba(139,0,21,0.16)",
-  xl: "0 16px 48px rgba(139,0,21,0.20)",
+  sm: "var(--glu-shadow-sm)",
+  md: "var(--glu-shadow-md)",
+  lg: "var(--glu-shadow-lg)",
+  xl: "var(--glu-shadow-xl)",
 } as const;
 
 export const breakpoints = {

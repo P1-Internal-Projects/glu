@@ -121,7 +121,7 @@ describe("GLUVideo image mode", () => {
   });
 
   it("puts white behind a width-fitted image and black behind everything else", () => {
-    expect(html({ mediaType: "image", image: IMG })).toContain("background-color:#ffffff");
+    expect(html({ mediaType: "image", image: IMG })).toContain("background-color:var(--glu-white)");
     expect(html({ mediaType: "image", image: IMG, imageFit: "contain" })).toContain("background-color:#000");
     expect(html()).toContain("background-color:#000");
   });

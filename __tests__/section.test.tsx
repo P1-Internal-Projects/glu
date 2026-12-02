@@ -33,11 +33,11 @@ describe("Section legacy background rendering", () => {
 
   it("renders navy (legacy) exactly as crimson", () => {
     expect(html("navy")).toBe(html("crimson"));
-    expect(html("crimson")).toContain("background-color:#8B0015");
+    expect(html("crimson")).toContain("background-color:var(--glu-crimson)");
   });
 
   it("renders lightBlue (legacy) exactly as rose", () => {
     expect(html("lightBlue")).toBe(html("rose"));
-    expect(html("rose")).toContain("background-color:#FDECEA");
+    expect(html("rose")).toContain("background-color:var(--glu-rose)");
   });
 });

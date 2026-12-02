@@ -1,5 +1,6 @@
 import { Playfair_Display, Inter } from "next/font/google";
 import "../design-system/globals.css";
+import "../design-system/themes.css";
 
 /**
  * The document around every route. The site and the editor are separate root
@@ -29,7 +30,13 @@ export function HtmlShell({
     // The font variables stay on <html>: design-system/globals.css resolves the
     // GLU font tokens at :root, and a wrapper element would put them out of scope
     // there, leaving every face silently falling back.
-    <html lang={lang} className={`${playfair.variable} ${inter.variable}`}>
+    // suppressHydrationWarning: the site's theme init script may set
+    // data-theme on <html> before React hydrates (components/theme-switcher.tsx).
+    <html
+      lang={lang}
+      className={`${playfair.variable} ${inter.variable}`}
+      suppressHydrationWarning
+    >
       {/* Puck's canvas-preview iframe copies this document's <body> attributes
           onto its own iframe <body> (@puckeditor/core's CopyHostStyles
           syncAttributes()), so a class/attribute placed directly on <body>

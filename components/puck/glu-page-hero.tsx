@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import type { ComponentConfig } from "@puckeditor/core";
 import { Eyebrow } from "../../design-system/components/typography";
-import { colors, typography, layout, spacing } from "../../design-system/tokens";
+import { colors, typography, layout, spacing, tint } from "../../design-system/tokens";
 import { imageAi, linkAi } from "../../lib/ai-hints";
 import { resolveMediaImage, type MediaImageValue } from "../../lib/media-image";
 
@@ -45,7 +45,7 @@ export function GLUPageHeroComponent({ eyebrow, heading, breadcrumbs = [], backg
         style={{
           position: "absolute",
           inset: 0,
-          background: "linear-gradient(to top, rgba(139,0,21,0.88) 0%, rgba(139,0,21,0.4) 60%, rgba(139,0,21,0.1) 100%)",
+          background: `linear-gradient(to top, ${tint(colors.crimson, 0.88)} 0%, ${tint(colors.crimson, 0.4)} 60%, ${tint(colors.crimson, 0.1)} 100%)`,
         }}
       />
       <div

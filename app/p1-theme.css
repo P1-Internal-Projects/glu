@@ -4,62 +4,62 @@
  * declares every --p1-* variable with a neutral default. Nothing in a library
  * block reads a colour directly; they all go through these variables. So
  * adopting a block into the GLU design system is this file, not a fork of the
- * block: every value here is one of GLU's own tokens from
- * design-system/tokens.ts, spelled the same so the two cannot drift.
+ * block: every value here is one of GLU's own --glu-* variables (design-system/
+ * globals.css), so library blocks follow a [data-theme] reskin too.
  *
  * Loaded after p1-tokens.css so these win by order, not specificity.
  */
 :root {
   /* Surfaces and ink */
-  --p1-surface-default: #ffffff;        /* colors.white */
-  --p1-surface-subtle: #FFF5F5;         /* colors.offWhite */
-  --p1-surface-inverse: #1A0505;        /* colors.dark */
-  --p1-surface-dark: #6B0010;           /* colors.crimsonDark */
-  --p1-fg-default: #1A0505;             /* colors.dark */
-  --p1-fg-muted: #6B4040;               /* colors.muted */
-  --p1-fg-inverse: #ffffff;
-  --p1-border: #EDD5D5;                 /* colors.border */
-  --p1-border-strong: #C0392B;          /* colors.accentRed */
-  --p1-border-subtle: #EDD5D5;
+  --p1-surface-default: var(--glu-white);        /* colors.white */
+  --p1-surface-subtle: var(--glu-off-white);         /* colors.offWhite */
+  --p1-surface-inverse: var(--glu-dark);        /* colors.dark */
+  --p1-surface-dark: var(--glu-crimson-dark);           /* colors.crimsonDark */
+  --p1-fg-default: var(--glu-dark);             /* colors.dark */
+  --p1-fg-muted: var(--glu-muted);               /* colors.muted */
+  --p1-fg-inverse: var(--glu-white);
+  --p1-border: var(--glu-border);                 /* colors.border */
+  --p1-border-strong: var(--glu-accent-red);          /* colors.accentRed */
+  --p1-border-subtle: var(--glu-border);
 
   /* Accent: the library's one "branded" tone becomes GLU crimson, with gold
      for its on-dark counterpart. */
-  --p1-accent: #8B0015;                 /* colors.crimson */
-  --p1-accent-hover: #6B0010;           /* colors.crimsonDark */
-  --p1-on-accent: #ffffff;
+  --p1-accent: var(--glu-crimson);                 /* colors.crimson */
+  --p1-accent-hover: var(--glu-crimson-dark);           /* colors.crimsonDark */
+  --p1-on-accent: var(--glu-white);
 
   /* The library's call-to-action buttons (default: the PDS 2 yellow brand
      button) become GLU's crimson Apply-style button. */
-  --p1-cta-bg: #8B0015;                 /* colors.crimson */
-  --p1-cta-bg-hover: #6B0010;           /* colors.crimsonDark */
-  --p1-cta-fg: #ffffff;
+  --p1-cta-bg: var(--glu-crimson);                 /* colors.crimson */
+  --p1-cta-bg-hover: var(--glu-crimson-dark);           /* colors.crimsonDark */
+  --p1-cta-fg: var(--glu-white);
 
   /* Highlight: eyebrows, numbers on dark grounds, rules, badges. Gold, the
      tone these spots took from --p1-warning before the library split it out. */
-  --p1-highlight: #C8922A;              /* colors.gold */
+  --p1-highlight: var(--glu-gold);              /* colors.gold */
 
   /* Gradients resolve to the crimson → gold sweep GLU cards already use. */
-  --p1-gradient-from: #8B0015;
-  --p1-gradient-via: #B22030;           /* colors.crimsonLight */
-  --p1-gradient-to: #C8922A;            /* colors.gold */
+  --p1-gradient-from: var(--glu-crimson);
+  --p1-gradient-via: var(--glu-crimson-light);           /* colors.crimsonLight */
+  --p1-gradient-to: var(--glu-gold);            /* colors.gold */
 
   /* Status */
-  --p1-success: #1a7a4a;                /* colors.success */
-  --p1-critical: #c0392b;               /* colors.error */
-  --p1-warning: #C8922A;                /* colors.gold */
+  --p1-success: var(--glu-success);                /* colors.success */
+  --p1-critical: var(--glu-error);               /* colors.error */
+  --p1-warning: var(--glu-gold);                /* colors.gold */
 
   /* Type: Playfair for headings, Inter for everything else, GLU's scale. */
-  --p1-font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --p1-font-body: Inter, 'Helvetica Neue', Arial, sans-serif;
+  --p1-font-heading: var(--font-heading);
+  --p1-font-body: var(--font-body);
   --p1-text-xl: 1.25rem;
   --p1-text-2xl: 1.875rem;              /* size3xl */
   --p1-text-3xl: 2.25rem;               /* size4xl */
   --p1-text-4xl: 3rem;                  /* size5xl */
 
   /* Shape and rhythm */
-  --p1-radius-sm: 0.25rem;
-  --p1-radius-card: 0.5rem;             /* radii.lg — GLU cards are tighter than the library default */
-  --p1-radius-xl: 1rem;
+  --p1-radius-sm: var(--glu-radius-sm);
+  --p1-radius-card: var(--glu-radius-lg);            /* radii.lg — GLU cards are tighter than the library default */
+  --p1-radius-xl: var(--glu-radius-2xl);
   --p1-section-y: 5rem;                 /* layout.sectionPaddingY */
   --p1-block-padding-block: 5rem;       /* every GLU section carries 5rem top and bottom */
   --p1-block-padding-inline: 1.5rem;
@@ -67,9 +67,9 @@
   --p1-container-wide: 1200px;
 
   /* Elevation, in GLU's crimson-tinted shadows */
-  --p1-shadow-sm: 0 1px 3px rgba(139,0,21,0.08);
-  --p1-shadow-md: 0 4px 12px rgba(139,0,21,0.12);
-  --p1-shadow-lg: 0 8px 24px rgba(139,0,21,0.16);
+  --p1-shadow-sm: var(--glu-shadow-sm);
+  --p1-shadow-md: var(--glu-shadow-md);
+  --p1-shadow-lg: var(--glu-shadow-lg);
 }
 
 /* Library headings pick up the display face; the tokens file has no hook for

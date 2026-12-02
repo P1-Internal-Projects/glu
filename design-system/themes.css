@@ -1,0 +1,89 @@
+/* Demo themes: whole-site reskins with no component changes.
+ *
+ * Every GLU component reads its colours, faces, corner radii and shadows
+ * through the --glu-* variables (see design-system/tokens.ts), and the P1
+ * library blocks follow through app/p1-theme.css. So a theme is nothing but a
+ * block of variable overrides, applied by setting data-theme on <html>
+ * (components/theme-switcher.tsx). No attribute means the GLU brand as shipped,
+ * from design-system/globals.css.
+ *
+ * The token names are GLU's ("crimson", "gold"): they name roles in the
+ * design, not the hue a theme gives them. crimson is the primary brand surface
+ * (nav, footer, heroes), gold the accent (CTAs, highlights), accent-red links.
+ *
+ * :root[data-theme] outranks both :root in globals.css and the next/font class
+ * on <html>, so these win regardless of stylesheet order.
+ */
+
+/* Lakeshore: a full rebrand. Navy and lake teal, sans-serif headings, softer
+   corners. */
+:root[data-theme="lakeshore"] {
+  --glu-crimson: #0b3c5d;
+  --glu-crimson-dark: #072a42;
+  --glu-crimson-light: #1d5f8a;
+  --glu-accent-red: #1478a6;
+  --glu-gold: #2bb3a3;
+  --glu-gold-dark: #1f8f82;
+  --glu-gold-light: #5fd3c4;
+  --glu-off-white: #f3f8fb;
+  --glu-rose: #e3f0f7;
+  --glu-dark: #0a1a26;
+  --glu-muted: #4a5d6b;
+  --glu-border: #d3e2ec;
+
+  --font-heading: var(--font-body);
+
+  --glu-radius-sm: 0.5rem;
+  --glu-radius-md: 0.75rem;
+  --glu-radius-lg: 1rem;
+  --glu-radius-xl: 1.25rem;
+  --glu-radius-2xl: 1.5rem;
+}
+
+/* Evergreen: the same layout and serif voice in a new palette, forest green
+   and mustard, with square cards and panels (pills and avatars stay round). */
+:root[data-theme="evergreen"] {
+  --glu-crimson: #1f4d3a;
+  --glu-crimson-dark: #143528;
+  --glu-crimson-light: #2e6b52;
+  --glu-accent-red: #2f7a55;
+  --glu-gold: #d4a72c;
+  --glu-gold-dark: #b08820;
+  --glu-gold-light: #e9c55a;
+  --glu-off-white: #f6f8f4;
+  --glu-rose: #e6efe8;
+  --glu-dark: #0f1f17;
+  --glu-muted: #4b5e53;
+  --glu-border: #d5e0d8;
+
+  --glu-radius-sm: 0;
+  --glu-radius-md: 0;
+  --glu-radius-lg: 0;
+  --glu-radius-xl: 0;
+  --glu-radius-2xl: 0;
+}
+
+/* High Contrast: an accessibility theme. Black grounds, yellow accents, pure
+   black text, hard borders and no soft shadows. */
+:root[data-theme="contrast"] {
+  --glu-crimson: #000000;
+  --glu-crimson-dark: #000000;
+  --glu-crimson-light: #1a1a1a;
+  --glu-accent-red: #0b3d91;
+  --glu-gold: #ffd400;
+  --glu-gold-dark: #e6bf00;
+  --glu-gold-light: #ffe866;
+  --glu-white: #ffffff;
+  --glu-off-white: #ffffff;
+  --glu-rose: #f2f2f2;
+  --glu-dark: #000000;
+  --glu-muted: #222222;
+  --glu-border: #000000;
+  --glu-error: #b00020;
+  --glu-success: #0b6b2e;
+
+  --glu-shadow-sm: none;
+  --glu-shadow-md: none;
+  --glu-shadow-lg: none;
+  --glu-shadow-xl: none;
+}

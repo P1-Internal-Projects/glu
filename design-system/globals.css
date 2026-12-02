@@ -16,9 +16,6 @@
   --glu-error: #c0392b;
   --glu-success: #1a7a4a;
 
-  /* Typography */
-  --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-body: Inter, 'Helvetica Neue', Arial, sans-serif;
 
   /* Spacing */
   --glu-container-max: 1200px;
@@ -30,12 +27,23 @@
   --glu-radius-md: 0.375rem;
   --glu-radius-lg: 0.5rem;
   --glu-radius-xl: 0.75rem;
+  --glu-radius-2xl: 1rem;
   --glu-radius-full: 9999px;
 
   /* Shadows */
-  --glu-shadow-sm: 0 1px 3px rgba(139,0,21,0.08);
-  --glu-shadow-md: 0 4px 12px rgba(139,0,21,0.12);
-  --glu-shadow-lg: 0 8px 24px rgba(139,0,21,0.16);
+  /* Shadows are tinted with the brand colour, so they follow a theme's crimson. */
+  --glu-shadow-sm: 0 1px 3px color-mix(in srgb, var(--glu-crimson) 8%, transparent);
+  --glu-shadow-md: 0 4px 12px color-mix(in srgb, var(--glu-crimson) 12%, transparent);
+  --glu-shadow-lg: 0 8px 24px color-mix(in srgb, var(--glu-crimson) 16%, transparent);
+  --glu-shadow-xl: 0 16px 48px color-mix(in srgb, var(--glu-crimson) 20%, transparent);
+}
+
+/* Typography. next/font sets --font-heading and --font-body on <html>
+   (components/html-shell.tsx); these zero-specificity fallbacks cover anywhere
+   it doesn't, such as Storybook, without competing with it. */
+:where(:root) {
+  --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: Inter, 'Helvetica Neue', Arial, sans-serif;
 }
 
 *, *::before, *::after {
