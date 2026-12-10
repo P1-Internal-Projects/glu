@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cta-banner",
+  "type": "registry:block",
+  "title": "GLU CTA Banner",
+  "description": "Closing call to action in crimson, gold or light rose.",
+  "dependencies": [
+    "@puckeditor/core@0.24.0"
+  ],
+  "registryDependencies": [
+    "@glu/ui-button",
+    "@glu/ui-section",
+    "@glu/ui-container",
+    "@glu/tokens",
+    "@glu/internal-ai-hints"
+  ],
+  "files": [
+    {
+      "path": "components/puck/glu-cta-banner.tsx",
+      "content": "\"use client\";\n\nimport React from \"react\";\nimport type { ComponentConfig } from \"@puckeditor/core\";\nimport { Button } from \"../../design-system/components/button\";\nimport { Section, normalizeBackground, type LegacySectionBackground } from \"../../design-system/components/section\";\nimport { Container } from \"../../design-system/components/container\";\nimport { colors, typography, spacing } from \"../../design-system/tokens\";\nimport { buttonLabelAi, linkAi } from \"../../lib/ai-hints\";\n\nexport type GLUCtaBannerProps = {\n  heading: string;\n  subtext: string;\n  primaryCtaLabel: string;\n  primaryCtaHref: string;\n  secondaryCtaLabel: string;\n  secondaryCtaHref: string;\n  background: \"crimson\" | \"gold\" | \"rose\" | LegacySectionBackground;\n};\n\nexport function GLUCtaBannerComponent({\n  heading,\n  subtext,\n  primaryCtaLabel,\n  primaryCtaHref,\n  secondaryCtaLabel,\n  secondaryCtaHref,\n  background,\n}: GLUCtaBannerProps) {\n  const normalized = normalizeBackground(background);\n  const isCrimson = normalized === \"crimson\";\n  const isGold = background === \"gold\";\n\n  const sectionBg = isCrimson ? \"crimson\" : isGold ? \"white\" : \"rose\";\n  const headingColor = isCrimson ? colors.white : colors.dark;\n  const subtextColor = isCrimson ? \"rgba(255,255,255,0.8)\" : colors.muted;\n\n  return (\n    <Section background={sectionBg} paddingY={spacing[16]}>\n      <Container>\n        <div\n          style={{\n            textAlign: \"center\" as const,\n            maxWidth: 680,\n            margin: \"0 auto\",\n          }}\n        >\n          <h2\n            style={{\n              fontFamily: typography.fontHeading,\n              fontSize: typography.size4xl,\n              fontWeight: typography.weightBold,\n              color: headingColor,\n              lineHeight: typography.lineHeightTight,\n              margin: `0 0 ${spacing[4]}`,\n            }}\n          >\n            {heading}\n          </h2>\n          {subtext && (\n            <p\n              style={{\n                fontFamily: typography.fontBody,\n                fontSize: typography.sizeLg,\n                color: subtextColor,\n                lineHeight: typography.lineHeightRelaxed,\n                margin: `0 0 ${spacing[8]}`,\n              }}\n            >\n              {subtext}\n            </p>\n          )}\n          <div style={{ display: \"flex\", gap: spacing[4], justifyContent: \"center\", flexWrap: \"wrap\" as const }}>\n            {primaryCtaLabel && (\n              <Button variant=\"primary\" size=\"lg\" href={primaryCtaHref}>\n                {primaryCtaLabel}\n              </Button>\n            )}\n            {secondaryCtaLabel && (\n              <Button\n                variant=\"outline\"\n                size=\"lg\"\n                href={secondaryCtaHref}\n                style={isCrimson ? { borderColor: colors.white, color: colors.white } : {}}\n              >\n                {secondaryCtaLabel}\n              </Button>\n            )}\n          </div>\n        </div>\n      </Container>\n    </Section>\n  );\n}\n\nexport const gluCtaBannerConfig = {\n  label: \"GLU CTA Banner\",\n  ai: {\n    instructions: \"This is the component for promoting a campaign, event or page — including a promo banner directly after the hero. Never first and never above a hero. Usually the last section, to drive action; a promotional banner may sit directly after the hero instead. Background: crimson for the closing CTA, gold for a mid-page nudge, rose only after a crimson section. Primary CTA required, secondary optional.\",\n  },\n  fields: {\n    heading: {\n      type: \"textarea\",\n      label: \"Heading\",\n      contentEditable: true,\n      ai: { required: true, instructions: \"Urgent call-to-action headline. E.g. 'Ready to Start Your Grand Lakes Journey?'.\" },\n    } as any,\n    subtext: {\n      type: \"textarea\",\n      label: \"Subtext\",\n      contentEditable: true,\n      ai: { instructions: \"1–2 sentences. Include the deadline or date when there is one.\" },\n    } as any,\n    primaryCtaLabel: {\n      type: \"text\",\n      label: \"Primary CTA Label\",\n      contentEditable: true,\n      ai: { required: true, ...buttonLabelAi(\"Start Your Application\") },\n    } as any,\n    primaryCtaHref: { type: \"text\", label: \"Primary CTA URL\", ai: linkAi(\"Where the primary button goes.\") },\n    secondaryCtaLabel: {\n      type: \"text\",\n      label: \"Secondary CTA Label\",\n      contentEditable: true,\n      ai: buttonLabelAi(\"Request Information\", { optional: true }),\n    } as any,\n    secondaryCtaHref: { type: \"text\", label: \"Secondary CTA URL\", ai: linkAi(\"Where the secondary button goes.\", { optional: true }) },\n    background: {\n      type: \"select\",\n      label: \"Background\",\n      options: [\n        { label: \"Crimson\", value: \"crimson\" },\n        { label: \"Gold Accent\", value: \"gold\" },\n        { label: \"Light Rose\", value: \"rose\" },\n      ],\n      ai: { instructions: \"crimson for the page's closing CTA; gold for a mid-page nudge; rose only directly after a crimson section.\" },\n    },\n  },\n  defaultProps: {\n    heading: \"Ready to Start Your Grand Lakes Journey?\",\n    subtext: \"Applications for Fall 2026 are open. Early Action deadline: November 1. Regular Decision deadline: January 15.\",\n    primaryCtaLabel: \"Start Your Application\",\n    primaryCtaHref: \"/apply\",\n    secondaryCtaLabel: \"Request Information\",\n    secondaryCtaHref: \"/contact\",\n    background: \"crimson\",\n  },\n  render: GLUCtaBannerComponent,\n} as ComponentConfig<GLUCtaBannerProps>;\n",
+      "type": "registry:component",
+      "target": "components/puck/glu-cta-banner.tsx"
+    }
+  ],
+  "categories": [
+    "convert"
+  ],
+  "meta": {
+    "puckKey": "GLUCtaBanner",
+    "exportName": "gluCtaBannerConfig",
+    "source": "components/puck/glu-cta-banner.tsx"
+  },
+  "docs": "Register it in puck.config.tsx:\n\n  import { gluCtaBannerConfig } from \"./components/puck/glu-cta-banner\";\n  components: { ..., GLUCtaBanner: gluCtaBannerConfig }\n\nOnce per site: import design-system/globals.css from your root stylesheet, and allow\nmedia.p1.pantheon.io and images.unsplash.com in next.config images.remotePatterns."
+}

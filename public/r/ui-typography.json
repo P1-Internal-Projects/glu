@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ui-typography",
+  "type": "registry:lib",
+  "title": "ui-typography",
+  "description": "Shared by the GLU blocks: design-system/components/typography.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "@glu/tokens"
+  ],
+  "files": [
+    {
+      "path": "design-system/components/typography.tsx",
+      "content": "import React from \"react\";\nimport { colors, typography } from \"../tokens\";\n\ninterface BaseTypographyProps {\n  children: React.ReactNode;\n  style?: React.CSSProperties;\n  className?: string;\n  id?: string;\n}\n\nfunction makeHeading(\n  tag: \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\",\n  size: string,\n  lineHeight: number = typography.lineHeightTight\n) {\n  return function Heading({ children, style, className, id }: BaseTypographyProps) {\n    return React.createElement(\n      tag,\n      {\n        id,\n        className,\n        style: {\n          fontFamily: typography.fontHeading,\n          fontSize: size,\n          fontWeight: typography.weightBold,\n          color: colors.dark,\n          lineHeight,\n          margin: 0,\n          ...style,\n        },\n      },\n      children\n    );\n  };\n}\n\nexport const H1 = makeHeading(\"h1\", typography.size6xl);\nexport const H2 = makeHeading(\"h2\", typography.size4xl);\nexport const H3 = makeHeading(\"h3\", typography.size3xl);\nexport const H4 = makeHeading(\"h4\", typography.size2xl, typography.lineHeightSnug);\nexport const H5 = makeHeading(\"h5\", typography.sizeXl, typography.lineHeightSnug);\nexport const H6 = makeHeading(\"h6\", typography.sizeLg, typography.lineHeightNormal);\n\nexport interface BodyProps extends BaseTypographyProps {\n  size?: \"sm\" | \"base\" | \"lg\";\n  muted?: boolean;\n}\n\nexport function Body({ children, size = \"base\", muted, style, className }: BodyProps) {\n  const sizeMap = {\n    sm: typography.sizeSm,\n    base: typography.sizeBase,\n    lg: typography.sizeLg,\n  };\n  return (\n    <p\n      className={className}\n      style={{\n        fontFamily: typography.fontBody,\n        fontSize: sizeMap[size],\n        color: muted ? colors.muted : colors.dark,\n        lineHeight: typography.lineHeightRelaxed,\n        margin: 0,\n        ...style,\n      }}\n    >\n      {children}\n    </p>\n  );\n}\n\nexport interface EyebrowProps extends BaseTypographyProps {\n  light?: boolean;\n}\n\nexport function Eyebrow({ children, light, style, className }: EyebrowProps) {\n  return (\n    <p\n      className={className}\n      style={{\n        fontFamily: typography.fontBody,\n        fontSize: typography.sizeSm,\n        fontWeight: typography.weightSemibold,\n        letterSpacing: \"0.08em\",\n        textTransform: \"uppercase\" as const,\n        color: light ? \"rgba(255,255,255,0.75)\" : colors.crimson,\n        margin: 0,\n        ...style,\n      }}\n    >\n      {children}\n    </p>\n  );\n}\n\nexport function Caption({ children, style, className }: BaseTypographyProps) {\n  return (\n    <span\n      className={className}\n      style={{\n        fontFamily: typography.fontBody,\n        fontSize: typography.sizeXs,\n        color: colors.muted,\n        lineHeight: typography.lineHeightNormal,\n        ...style,\n      }}\n    >\n      {children}\n    </span>\n  );\n}\n\nexport function Label({ children, style, className }: BaseTypographyProps) {\n  return (\n    <span\n      className={className}\n      style={{\n        fontFamily: typography.fontBody,\n        fontSize: typography.sizeSm,\n        fontWeight: typography.weightSemibold,\n        color: colors.dark,\n        lineHeight: typography.lineHeightNormal,\n        ...style,\n      }}\n    >\n      {children}\n    </span>\n  );\n}\n",
+      "type": "registry:lib",
+      "target": "design-system/components/typography.tsx"
+    }
+  ]
+}

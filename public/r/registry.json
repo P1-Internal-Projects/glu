@@ -1,0 +1,698 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "glu",
+  "homepage": "/library",
+  "items": [
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "base",
+      "type": "registry:block",
+      "title": "GLU blocks",
+      "description": "Every shared Grand Lakes University block, with GLU's tokens and design-system primitives.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@glu/tokens",
+        "@glu/hero",
+        "@glu/page-hero",
+        "@glu/announcement-banner",
+        "@glu/stats-bar",
+        "@glu/testimonial-slider",
+        "@glu/feature-section",
+        "@glu/timeline",
+        "@glu/fact-grid",
+        "@glu/card-grid",
+        "@glu/slideshow",
+        "@glu/video",
+        "@glu/cta-banner",
+        "@glu/accordion",
+        "@glu/article-section"
+      ],
+      "files": []
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "hero",
+      "type": "registry:block",
+      "title": "GLU Hero",
+      "description": "Landing hero for the home page and hub pages: eyebrow, heading, two calls to action over a campus photo, in panel, full-overlay and lower-band layouts.",
+      "dependencies": [
+        "@puckeditor/core@0.24.0"
+      ],
+      "registryDependencies": [
+        "@glu/ui-button",
+        "@glu/tokens",
+        "@glu/internal-ai-hints",
+        "@glu/internal-glu-assets",
+        "@glu/internal-media-image"
+      ],
+      "categories": [
+        "attention"
+      ],
+      "meta": {
+        "puckKey": "GLUHero",
+        "exportName": "gluHeroConfig",
+        "source": "components/puck/glu-hero.tsx"
+      },
+      "docs": "Register it in puck.config.tsx:\n\n  import { gluHeroConfig } from \"./components/puck/glu-hero\";\n  components: { ..., GLUHero: gluHeroConfig }\n\nOnce per site: import design-system/globals.css from your root stylesheet, and allow\nmedia.p1.pantheon.io and images.unsplash.com in next.config images.remotePatterns.",
+      "files": [
+        {
+          "path": "components/puck/glu-hero.tsx",
+          "type": "registry:component",
+          "target": "components/puck/glu-hero.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "ui-button",
+      "type": "registry:lib",
+      "title": "ui-button",
+      "description": "Shared by the GLU blocks: design-system/components/button.tsx",
+      "dependencies": [],
+      "registryDependencies": [
+        "@glu/tokens"
+      ],
+      "files": [
+        {
+          "path": "design-system/components/button.tsx",
+          "type": "registry:lib",
+          "target": "design-system/components/button.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "tokens",
+      "type": "registry:lib",
+      "title": "tokens",
+      "description": "Shared by the GLU blocks: design-system/tokens.ts",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "design-system/tokens.ts",
+          "type": "registry:lib",
+          "target": "design-system/tokens.ts"
+        },
+        {
+          "path": "design-system/globals.css",
+          "type": "registry:file",
+          "target": "design-system/globals.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "internal-ai-hints",
+      "type": "registry:lib",
+      "title": "internal-ai-hints",
+      "description": "Shared by the GLU blocks: lib/ai-hints.ts",
+      "dependencies": [
+        "@puckeditor/core@0.24.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "lib/ai-hints.ts",
+          "type": "registry:lib",
+          "target": "lib/ai-hints.ts"
+        },
+        {
+          "path": "types/puck-ai.d.ts",
+          "type": "registry:file",
+          "target": "types/puck-ai.d.ts"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "internal-glu-assets",
+      "type": "registry:lib",
+      "title": "internal-glu-assets",
+      "description": "Shared by the GLU blocks: lib/glu-assets.ts",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "lib/glu-assets.ts",
+          "type": "registry:lib",
+          "target": "lib/glu-assets.ts"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "internal-media-image",
+      "type": "registry:lib",
+      "title": "internal-media-image",
+      "description": "Shared by the GLU blocks: lib/media-image.ts",
+      "dependencies": [
+        "@pantheon-systems/p1-media@^0.7.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "lib/media-image.ts",
+          "type": "registry:lib",
+          "target": "lib/media-image.ts"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "page-hero",
+      "type": "registry:block",
+      "title": "GLU Page Hero",
+      "description": "Shorter hero for interior pages, with breadcrumb navigation.",
+      "dependencies": [
+        "@puckeditor/core@0.24.0"
+      ],
+      "registryDependencies": [
+        "@glu/ui-typography",
+        "@glu/tokens",
+        "@glu/internal-ai-hints",
+        "@glu/internal-media-image"
+      ],
+      "categories": [
+        "attention"
+      ],
+      "meta": {
+        "puckKey": "GLUPageHero",
+        "exportName": "gluPageHeroConfig",
+        "source": "components/puck/glu-page-hero.tsx"
+      },
+      "docs": "Register it in puck.config.tsx:\n\n  import { gluPageHeroConfig } from \"./components/puck/glu-page-hero\";\n  components: { ..., GLUPageHero: gluPageHeroConfig }\n\nOnce per site: import design-system/globals.css from your root stylesheet, and allow\nmedia.p1.pantheon.io and images.unsplash.com in next.config images.remotePatterns.",
+      "files": [
+        {
+          "path": "components/puck/glu-page-hero.tsx",
+          "type": "registry:component",
+          "target": "components/puck/glu-page-hero.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "ui-typography",
+      "type": "registry:lib",
+      "title": "ui-typography",
+      "description": "Shared by the GLU blocks: design-system/components/typography.tsx",
+      "dependencies": [],
+      "registryDependencies": [
+        "@glu/tokens"
+      ],
+      "files": [
+        {
+          "path": "design-system/components/typography.tsx",
+          "type": "registry:lib",
+          "target": "design-system/components/typography.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "announcement-banner",
+      "type": "registry:block",
+      "title": "GLU Announcement Banner",
+      "description": "Dismissible news, alert and weather banners that sit above the hero.",
+      "dependencies": [
+        "@puckeditor/core@0.24.0"
+      ],
+      "registryDependencies": [
+        "@glu/tokens",
+        "@glu/internal-ai-hints",
+        "@glu/internal-media-image"
+      ],
+      "categories": [
+        "attention"
+      ],
+      "meta": {
+        "puckKey": "GLUAnnouncementBanner",
+        "exportName": "gluAnnouncementBannerConfig",
+        "source": "components/puck/glu-announcement-banner.tsx"
+      },
+      "docs": "Register it in puck.config.tsx:\n\n  import { gluAnnouncementBannerConfig } from \"./components/puck/glu-announcement-banner\";\n  components: { ..., GLUAnnouncementBanner: gluAnnouncementBannerConfig }\n\nOnce per site: import design-system/globals.css from your root stylesheet, and allow\nmedia.p1.pantheon.io and images.unsplash.com in next.config images.remotePatterns.",
+      "files": [
+        {
+          "path": "components/puck/glu-announcement-banner.tsx",
+          "type": "registry:component",
+          "target": "components/puck/glu-announcement-banner.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "stats-bar",
+      "type": "registry:block",
+      "title": "GLU Stats Bar",
+      "description": "Up to four headline numbers on a crimson, deep crimson or gold band.",
+      "dependencies": [
+        "@puckeditor/core@0.24.0"
+      ],
+      "registryDependencies": [
+        "@glu/ui-section",
+        "@glu/ui-container",
+        "@glu/tokens"
+      ],
+      "categories": [
+        "trust"
+      ],
+      "meta": {
+        "puckKey": "GLUStatsBar",
+        "exportName": "gluStatsBarConfig",
+        "source": "components/puck/glu-stats-bar.tsx"
+      },
+      "docs": "Register it in puck.config.tsx:\n\n  import { gluStatsBarConfig } from \"./components/puck/glu-stats-bar\";\n  components: { ..., GLUStatsBar: gluStatsBarConfig }\n\nOnce per site: import design-system/globals.css from your root stylesheet, and allow\nmedia.p1.pantheon.io and images.unsplash.com in next.config images.remotePatterns.",
+      "files": [
+        {
+          "path": "components/puck/glu-stats-bar.tsx",
+          "type": "registry:component",
+          "target": "components/puck/glu-stats-bar.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "ui-section",
+      "type": "registry:lib",
+      "title": "ui-section",
+      "description": "Shared by the GLU blocks: design-system/components/section.tsx",
+      "dependencies": [],
+      "registryDependencies": [
+        "@glu/tokens"
+      ],
+      "files": [
+        {
+          "path": "design-system/components/section.tsx",
+          "type": "registry:lib",
+          "target": "design-system/components/section.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "ui-container",
+      "type": "registry:lib",
+      "title": "ui-container",
+      "description": "Shared by the GLU blocks: design-system/components/container.tsx",
+      "dependencies": [],
+      "registryDependencies": [
+        "@glu/tokens"
+      ],
+      "files": [
+        {
+          "path": "design-system/components/container.tsx",
+          "type": "registry:lib",
+          "target": "design-system/components/container.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "testimonial-slider",
+      "type": "registry:block",
+      "title": "GLU Testimonial Slider",
+      "description": "Carousel of student and alumni quotes with name, program and photo.",
+      "dependencies": [
+        "@puckeditor/core@0.24.0"
+      ],
+      "registryDependencies": [
+        "@glu/ui-typography",
+        "@glu/ui-section",
+        "@glu/ui-container",
+        "@glu/tokens",
+        "@glu/internal-ai-hints"
+      ],
+      "categories": [
+        "trust"
+      ],
+      "meta": {
+        "puckKey": "GLUTestimonialSlider",
+        "exportName": "gluTestimonialSliderConfig",
+        "source": "components/puck/glu-testimonial-slider.tsx"
+      },
+      "docs": "Register it in puck.config.tsx:\n\n  import { gluTestimonialSliderConfig } from \"./components/puck/glu-testimonial-slider\";\n  components: { ..., GLUTestimonialSlider: gluTestimonialSliderConfig }\n\nOnce per site: import design-system/globals.css from your root stylesheet, and allow\nmedia.p1.pantheon.io and images.unsplash.com in next.config images.remotePatterns.",
+      "files": [
+        {
+          "path": "components/puck/glu-testimonial-slider.tsx",
+          "type": "registry:component",
+          "target": "components/puck/glu-testimonial-slider.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "feature-section",
+      "type": "registry:block",
+      "title": "GLU Feature Section",
+      "description": "Two-column text and image section; alternate the image side for rhythm.",
+      "dependencies": [
+        "@puckeditor/core@0.24.0"
+      ],
+      "registryDependencies": [
+        "@glu/ui-button",
+        "@glu/ui-typography",
+        "@glu/ui-section",
+        "@glu/ui-container",
+        "@glu/tokens",
+        "@glu/internal-rich-text-props",
+        "@glu/internal-media-image",
+        "@glu/internal-ai-hints"
+      ],
+      "categories": [
+        "value"
+      ],
+      "meta": {
+        "puckKey": "GLUFeatureSection",
+        "exportName": "gluFeatureSectionConfig",
+        "source": "components/puck/glu-feature-section.tsx"
+      },
+      "docs": "Register it in puck.config.tsx:\n\n  import { gluFeatureSectionConfig } from \"./components/puck/glu-feature-section\";\n  components: { ..., GLUFeatureSection: gluFeatureSectionConfig }\n\nOnce per site: import design-system/globals.css from your root stylesheet, and allow\nmedia.p1.pantheon.io and images.unsplash.com in next.config images.remotePatterns.",
+      "files": [
+        {
+          "path": "components/puck/glu-feature-section.tsx",
+          "type": "registry:component",
+          "target": "components/puck/glu-feature-section.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "internal-rich-text-props",
+      "type": "registry:lib",
+      "title": "internal-rich-text-props",
+      "description": "Shared by the GLU blocks: components/puck/rich-text-props.tsx",
+      "dependencies": [],
+      "registryDependencies": [
+        "@glu/internal-sanitize-richtext"
+      ],
+      "files": [
+        {
+          "path": "components/puck/rich-text-props.tsx",
+          "type": "registry:lib",
+          "target": "components/puck/rich-text-props.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "internal-sanitize-richtext",
+      "type": "registry:lib",
+      "title": "internal-sanitize-richtext",
+      "description": "Shared by the GLU blocks: components/puck/sanitize-richtext.ts",
+      "dependencies": [
+        "isomorphic-dompurify@^3.18.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/puck/sanitize-richtext.ts",
+          "type": "registry:lib",
+          "target": "components/puck/sanitize-richtext.ts"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "timeline",
+      "type": "registry:block",
+      "title": "GLU Timeline",
+      "description": "Milestones or steps, each with a year, title and description.",
+      "dependencies": [
+        "@puckeditor/core@0.24.0"
+      ],
+      "registryDependencies": [
+        "@glu/ui-section",
+        "@glu/ui-container",
+        "@glu/ui-typography",
+        "@glu/tokens",
+        "@glu/internal-rich-text-props",
+        "@glu/internal-ai-hints"
+      ],
+      "categories": [
+        "value"
+      ],
+      "meta": {
+        "puckKey": "GLUTimeline",
+        "exportName": "gluTimelineConfig",
+        "source": "components/puck/glu-timeline.tsx"
+      },
+      "docs": "Register it in puck.config.tsx:\n\n  import { gluTimelineConfig } from \"./components/puck/glu-timeline\";\n  components: { ..., GLUTimeline: gluTimelineConfig }\n\nOnce per site: import design-system/globals.css from your root stylesheet, and allow\nmedia.p1.pantheon.io and images.unsplash.com in next.config images.remotePatterns.",
+      "files": [
+        {
+          "path": "components/puck/glu-timeline.tsx",
+          "type": "registry:component",
+          "target": "components/puck/glu-timeline.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "fact-grid",
+      "type": "registry:block",
+      "title": "GLU Fact Grid",
+      "description": "Label and value rows (credits, accreditation, dates) that can be bound to a datasource array.",
+      "dependencies": [
+        "@puckeditor/core@0.24.0"
+      ],
+      "registryDependencies": [
+        "@glu/ui-section",
+        "@glu/ui-container",
+        "@glu/ui-typography",
+        "@glu/tokens"
+      ],
+      "categories": [
+        "value"
+      ],
+      "meta": {
+        "puckKey": "GLUFactGrid",
+        "exportName": "gluFactGridConfig",
+        "source": "components/puck/glu-fact-grid.tsx"
+      },
+      "docs": "Register it in puck.config.tsx:\n\n  import { gluFactGridConfig } from \"./components/puck/glu-fact-grid\";\n  components: { ..., GLUFactGrid: gluFactGridConfig }\n\nOnce per site: import design-system/globals.css from your root stylesheet, and allow\nmedia.p1.pantheon.io and images.unsplash.com in next.config images.remotePatterns.",
+      "files": [
+        {
+          "path": "components/puck/glu-fact-grid.tsx",
+          "type": "registry:component",
+          "target": "components/puck/glu-fact-grid.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "card-grid",
+      "type": "registry:block",
+      "title": "GLU Card Grid",
+      "description": "Three- or four-column cards for programs, departments or news.",
+      "dependencies": [
+        "@puckeditor/core@0.24.0"
+      ],
+      "registryDependencies": [
+        "@glu/ui-card",
+        "@glu/ui-typography",
+        "@glu/ui-section",
+        "@glu/ui-container",
+        "@glu/tokens",
+        "@glu/internal-rich-text-props",
+        "@glu/internal-media-image",
+        "@glu/internal-ai-hints"
+      ],
+      "categories": [
+        "showcase"
+      ],
+      "meta": {
+        "puckKey": "GLUCardGrid",
+        "exportName": "gluCardGridConfig",
+        "source": "components/puck/glu-card-grid.tsx"
+      },
+      "docs": "Register it in puck.config.tsx:\n\n  import { gluCardGridConfig } from \"./components/puck/glu-card-grid\";\n  components: { ..., GLUCardGrid: gluCardGridConfig }\n\nOnce per site: import design-system/globals.css from your root stylesheet, and allow\nmedia.p1.pantheon.io and images.unsplash.com in next.config images.remotePatterns.",
+      "files": [
+        {
+          "path": "components/puck/glu-card-grid.tsx",
+          "type": "registry:component",
+          "target": "components/puck/glu-card-grid.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "ui-card",
+      "type": "registry:lib",
+      "title": "ui-card",
+      "description": "Shared by the GLU blocks: design-system/components/card.tsx",
+      "dependencies": [],
+      "registryDependencies": [
+        "@glu/tokens"
+      ],
+      "files": [
+        {
+          "path": "design-system/components/card.tsx",
+          "type": "registry:lib",
+          "target": "design-system/components/card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "slideshow",
+      "type": "registry:block",
+      "title": "GLU Slideshow",
+      "description": "Image slideshow for campus and program galleries, with optional autoplay.",
+      "dependencies": [
+        "@puckeditor/core@0.24.0"
+      ],
+      "registryDependencies": [
+        "@glu/tokens",
+        "@glu/internal-ai-hints",
+        "@glu/internal-glu-assets",
+        "@glu/internal-media-image"
+      ],
+      "categories": [
+        "showcase"
+      ],
+      "meta": {
+        "puckKey": "GLUSlideshow",
+        "exportName": "gluSlideshowConfig",
+        "source": "components/puck/glu-slideshow.tsx"
+      },
+      "docs": "Register it in puck.config.tsx:\n\n  import { gluSlideshowConfig } from \"./components/puck/glu-slideshow\";\n  components: { ..., GLUSlideshow: gluSlideshowConfig }\n\nOnce per site: import design-system/globals.css from your root stylesheet, and allow\nmedia.p1.pantheon.io and images.unsplash.com in next.config images.remotePatterns.",
+      "files": [
+        {
+          "path": "components/puck/glu-slideshow.tsx",
+          "type": "registry:component",
+          "target": "components/puck/glu-slideshow.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "video",
+      "type": "registry:block",
+      "title": "GLU Video",
+      "description": "YouTube, Vimeo or file video, full-width or inline, with a poster image.",
+      "dependencies": [
+        "@puckeditor/core@0.24.0"
+      ],
+      "registryDependencies": [
+        "@glu/tokens",
+        "@glu/internal-ai-hints",
+        "@glu/internal-media-image"
+      ],
+      "categories": [
+        "showcase"
+      ],
+      "meta": {
+        "puckKey": "GLUVideo",
+        "exportName": "gluVideoConfig",
+        "source": "components/puck/glu-video.tsx"
+      },
+      "docs": "Register it in puck.config.tsx:\n\n  import { gluVideoConfig } from \"./components/puck/glu-video\";\n  components: { ..., GLUVideo: gluVideoConfig }\n\nOnce per site: import design-system/globals.css from your root stylesheet, and allow\nmedia.p1.pantheon.io and images.unsplash.com in next.config images.remotePatterns.",
+      "files": [
+        {
+          "path": "components/puck/glu-video.tsx",
+          "type": "registry:component",
+          "target": "components/puck/glu-video.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "cta-banner",
+      "type": "registry:block",
+      "title": "GLU CTA Banner",
+      "description": "Closing call to action in crimson, gold or light rose.",
+      "dependencies": [
+        "@puckeditor/core@0.24.0"
+      ],
+      "registryDependencies": [
+        "@glu/ui-button",
+        "@glu/ui-section",
+        "@glu/ui-container",
+        "@glu/tokens",
+        "@glu/internal-ai-hints"
+      ],
+      "categories": [
+        "convert"
+      ],
+      "meta": {
+        "puckKey": "GLUCtaBanner",
+        "exportName": "gluCtaBannerConfig",
+        "source": "components/puck/glu-cta-banner.tsx"
+      },
+      "docs": "Register it in puck.config.tsx:\n\n  import { gluCtaBannerConfig } from \"./components/puck/glu-cta-banner\";\n  components: { ..., GLUCtaBanner: gluCtaBannerConfig }\n\nOnce per site: import design-system/globals.css from your root stylesheet, and allow\nmedia.p1.pantheon.io and images.unsplash.com in next.config images.remotePatterns.",
+      "files": [
+        {
+          "path": "components/puck/glu-cta-banner.tsx",
+          "type": "registry:component",
+          "target": "components/puck/glu-cta-banner.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "accordion",
+      "type": "registry:block",
+      "title": "GLU Accordion",
+      "description": "FAQ accordion for program details, admission requirements and policies.",
+      "dependencies": [
+        "@puckeditor/core@0.24.0"
+      ],
+      "registryDependencies": [
+        "@glu/ui-typography",
+        "@glu/ui-section",
+        "@glu/ui-container",
+        "@glu/tokens",
+        "@glu/internal-rich-text-props",
+        "@glu/internal-ai-hints"
+      ],
+      "categories": [
+        "convert"
+      ],
+      "meta": {
+        "puckKey": "GLUAccordion",
+        "exportName": "gluAccordionConfig",
+        "source": "components/puck/glu-accordion.tsx"
+      },
+      "docs": "Register it in puck.config.tsx:\n\n  import { gluAccordionConfig } from \"./components/puck/glu-accordion\";\n  components: { ..., GLUAccordion: gluAccordionConfig }\n\nOnce per site: import design-system/globals.css from your root stylesheet, and allow\nmedia.p1.pantheon.io and images.unsplash.com in next.config images.remotePatterns.",
+      "files": [
+        {
+          "path": "components/puck/glu-accordion.tsx",
+          "type": "registry:component",
+          "target": "components/puck/glu-accordion.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "article-section",
+      "type": "registry:block",
+      "title": "GLU Article Section",
+      "description": "Long-form rich text in a reading column, with optional imagery.",
+      "dependencies": [
+        "@puckeditor/core@0.24.0"
+      ],
+      "registryDependencies": [
+        "@glu/ui-section",
+        "@glu/ui-container",
+        "@glu/ui-typography",
+        "@glu/tokens",
+        "@glu/internal-ai-hints"
+      ],
+      "categories": [
+        "editorial"
+      ],
+      "meta": {
+        "puckKey": "GLUArticleSection",
+        "exportName": "gluArticleSectionConfig",
+        "source": "components/puck/glu-article-section.tsx"
+      },
+      "docs": "Register it in puck.config.tsx:\n\n  import { gluArticleSectionConfig } from \"./components/puck/glu-article-section\";\n  components: { ..., GLUArticleSection: gluArticleSectionConfig }\n\nOnce per site: import design-system/globals.css from your root stylesheet, and allow\nmedia.p1.pantheon.io and images.unsplash.com in next.config images.remotePatterns.",
+      "files": [
+        {
+          "path": "components/puck/glu-article-section.tsx",
+          "type": "registry:component",
+          "target": "components/puck/glu-article-section.tsx"
+        }
+      ]
+    }
+  ]
+}

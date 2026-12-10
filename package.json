@@ -14,7 +14,8 @@
     "storybook": "storybook dev --port 6006",
     "sync:registry": "tsx scripts/sync-puck-registry.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "registry:build": "node scripts/build-glu-registry.mjs"
   },
   "dependencies": {
     "@pantheon-systems/cpub-react-sdk": "^5.2.1",

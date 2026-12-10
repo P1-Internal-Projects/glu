@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ui-card",
+  "type": "registry:lib",
+  "title": "ui-card",
+  "description": "Shared by the GLU blocks: design-system/components/card.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "@glu/tokens"
+  ],
+  "files": [
+    {
+      "path": "design-system/components/card.tsx",
+      "content": "import React from \"react\";\nimport { colors, radii, shadows } from \"../tokens\";\n\nexport interface CardProps {\n  hover?: boolean;\n  children: React.ReactNode;\n  style?: React.CSSProperties;\n  className?: string;\n}\n\nexport function Card({ hover = true, children, style, className }: CardProps) {\n  const [isHovered, setIsHovered] = React.useState(false);\n\n  return (\n    <div\n      className={className}\n      onMouseEnter={() => hover && setIsHovered(true)}\n      onMouseLeave={() => hover && setIsHovered(false)}\n      style={{\n        backgroundColor: colors.white,\n        borderRadius: radii.lg,\n        border: `1px solid ${isHovered ? colors.accentRed : colors.border}`,\n        boxShadow: isHovered ? shadows.md : shadows.sm,\n        overflow: \"hidden\",\n        transition: \"border-color 0.2s, box-shadow 0.2s\",\n        ...style,\n      }}\n    >\n      {children}\n    </div>\n  );\n}\n",
+      "type": "registry:lib",
+      "target": "design-system/components/card.tsx"
+    }
+  ]
+}

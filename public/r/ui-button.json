@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ui-button",
+  "type": "registry:lib",
+  "title": "ui-button",
+  "description": "Shared by the GLU blocks: design-system/components/button.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "@glu/tokens"
+  ],
+  "files": [
+    {
+      "path": "design-system/components/button.tsx",
+      "content": "import React from \"react\";\nimport { colors, typography, radii, spacing } from \"../tokens\";\n\nexport type ButtonVariant = \"primary\" | \"secondary\" | \"outline\" | \"ghost\";\nexport type ButtonSize = \"sm\" | \"md\" | \"lg\";\n\nexport interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {\n  variant?: ButtonVariant;\n  size?: ButtonSize;\n  href?: string;\n  fullWidth?: boolean;\n  children: React.ReactNode;\n}\n\nconst variantStyles: Record<ButtonVariant, React.CSSProperties> = {\n  primary: {\n    backgroundColor: colors.gold,\n    color: colors.dark,\n    border: `2px solid ${colors.gold}`,\n  },\n  secondary: {\n    backgroundColor: colors.crimson,\n    color: colors.white,\n    border: `2px solid ${colors.crimson}`,\n  },\n  outline: {\n    backgroundColor: \"transparent\",\n    color: colors.crimson,\n    border: `2px solid ${colors.crimson}`,\n  },\n  ghost: {\n    backgroundColor: \"transparent\",\n    color: colors.crimson,\n    border: \"2px solid transparent\",\n  },\n};\n\nconst sizeStyles: Record<ButtonSize, React.CSSProperties> = {\n  sm: {\n    padding: `${spacing[2]} ${spacing[4]}`,\n    fontSize: typography.sizeSm,\n  },\n  md: {\n    padding: `${spacing[3]} ${spacing[6]}`,\n    fontSize: typography.sizeBase,\n  },\n  lg: {\n    padding: `${spacing[4]} ${spacing[8]}`,\n    fontSize: typography.sizeLg,\n  },\n};\n\nexport function Button({\n  variant = \"primary\",\n  size = \"md\",\n  href,\n  fullWidth,\n  children,\n  style,\n  ...props\n}: ButtonProps) {\n  const base: React.CSSProperties = {\n    display: \"inline-flex\",\n    alignItems: \"center\",\n    justifyContent: \"center\",\n    fontFamily: typography.fontBody,\n    fontWeight: typography.weightSemibold,\n    borderRadius: radii.full,\n    cursor: \"pointer\",\n    textDecoration: \"none\",\n    lineHeight: typography.lineHeightTight,\n    transition: \"background-color 0.2s, color 0.2s, border-color 0.2s\",\n    whiteSpace: \"nowrap\",\n    width: fullWidth ? \"100%\" : undefined,\n    ...variantStyles[variant],\n    ...sizeStyles[size],\n    ...style,\n  };\n\n  if (href) {\n    return (\n      <a href={href} style={base} {...(props as unknown as React.AnchorHTMLAttributes<HTMLAnchorElement>)}>\n        {children}\n      </a>\n    );\n  }\n\n  return (\n    <button style={base} {...props}>\n      {children}\n    </button>\n  );\n}\n",
+      "type": "registry:lib",
+      "target": "design-system/components/button.tsx"
+    }
+  ]
+}

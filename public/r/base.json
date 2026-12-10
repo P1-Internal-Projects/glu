@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "base",
+  "type": "registry:block",
+  "title": "GLU blocks",
+  "description": "Every shared Grand Lakes University block, with GLU's tokens and design-system primitives.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@glu/tokens",
+    "@glu/hero",
+    "@glu/page-hero",
+    "@glu/announcement-banner",
+    "@glu/stats-bar",
+    "@glu/testimonial-slider",
+    "@glu/feature-section",
+    "@glu/timeline",
+    "@glu/fact-grid",
+    "@glu/card-grid",
+    "@glu/slideshow",
+    "@glu/video",
+    "@glu/cta-banner",
+    "@glu/accordion",
+    "@glu/article-section"
+  ],
+  "files": []
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ui-container",
+  "type": "registry:lib",
+  "title": "ui-container",
+  "description": "Shared by the GLU blocks: design-system/components/container.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "@glu/tokens"
+  ],
+  "files": [
+    {
+      "path": "design-system/components/container.tsx",
+      "content": "import React from \"react\";\nimport { layout, spacing } from \"../tokens\";\n\nexport interface ContainerProps {\n  children: React.ReactNode;\n  style?: React.CSSProperties;\n  className?: string;\n}\n\nexport function Container({ children, style, className }: ContainerProps) {\n  return (\n    <div\n      className={className}\n      style={{\n        maxWidth: layout.containerMax,\n        marginLeft: \"auto\",\n        marginRight: \"auto\",\n        paddingLeft: spacing[6],\n        paddingRight: spacing[6],\n        width: \"100%\",\n        ...style,\n      }}\n    >\n      {children}\n    </div>\n  );\n}\n",
+      "type": "registry:lib",
+      "target": "design-system/components/container.tsx"
+    }
+  ]
+}

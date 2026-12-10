@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ui-section",
+  "type": "registry:lib",
+  "title": "ui-section",
+  "description": "Shared by the GLU blocks: design-system/components/section.tsx",
+  "dependencies": [],
+  "registryDependencies": [
+    "@glu/tokens"
+  ],
+  "files": [
+    {
+      "path": "design-system/components/section.tsx",
+      "content": "import React from \"react\";\nimport { colors, layout, spacing } from \"../tokens\";\n\n/** Canonical, current stored values. */\nexport type SectionBackground = \"white\" | \"offWhite\" | \"rose\" | \"crimson\";\n\n/**\n * Old stored values from before the blue -> crimson rebrand. Hundreds of\n * existing pages still hold these; they must keep rendering exactly as\n * before until content is migrated separately.\n */\nexport type LegacySectionBackground = \"lightBlue\" | \"navy\";\n\nconst bgColors: Record<SectionBackground, string> = {\n  white: colors.white,\n  offWhite: colors.offWhite,\n  rose: colors.rose,\n  crimson: colors.crimson,\n};\n\n/**\n * Normalizes a section background value, mapping legacy stored values\n * (lightBlue -> rose, navy -> crimson) to their current canonical\n * equivalents. Unknown/unset values fall back to \"white\".\n */\nexport function normalizeBackground(\n  bg: SectionBackground | LegacySectionBackground | string | undefined | null\n): SectionBackground {\n  switch (bg) {\n    case \"lightBlue\":\n      return \"rose\";\n    case \"navy\":\n      return \"crimson\";\n    case \"white\":\n    case \"offWhite\":\n    case \"rose\":\n    case \"crimson\":\n      return bg;\n    default:\n      return \"white\";\n  }\n}\n\nexport interface SectionProps {\n  background?: SectionBackground | LegacySectionBackground;\n  paddingY?: string;\n  children: React.ReactNode;\n  style?: React.CSSProperties;\n  id?: string;\n}\n\nexport function Section({\n  background = \"white\",\n  paddingY = layout.sectionPaddingY,\n  children,\n  style,\n  id,\n}: SectionProps) {\n  const normalized = normalizeBackground(background);\n  return (\n    <section\n      id={id}\n      style={{\n        backgroundColor: bgColors[normalized],\n        paddingTop: paddingY,\n        paddingBottom: paddingY,\n        width: \"100%\",\n        ...style,\n      }}\n    >\n      {children}\n    </section>\n  );\n}\n",
+      "type": "registry:lib",
+      "target": "design-system/components/section.tsx"
+    }
+  ]
+}

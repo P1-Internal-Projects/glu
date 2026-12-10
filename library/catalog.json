@@ -1,0 +1,25 @@
+{
+  "namespace": "@glu",
+  "categories": ["attention", "trust", "value", "showcase", "convert", "editorial"],
+  "blocks": [
+    { "name": "hero", "file": "components/puck/glu-hero.tsx", "puckKey": "GLUHero", "configExport": "gluHeroConfig", "title": "Hero", "category": "attention", "description": "Landing hero for the home page and hub pages: eyebrow, heading, two calls to action over a campus photo, in panel, full-overlay and lower-band layouts." },
+    { "name": "page-hero", "file": "components/puck/glu-page-hero.tsx", "puckKey": "GLUPageHero", "configExport": "gluPageHeroConfig", "title": "Page Hero", "category": "attention", "description": "Shorter hero for interior pages, with breadcrumb navigation." },
+    { "name": "announcement-banner", "file": "components/puck/glu-announcement-banner.tsx", "puckKey": "GLUAnnouncementBanner", "configExport": "gluAnnouncementBannerConfig", "title": "Announcement Banner", "category": "attention", "description": "Dismissible news, alert and weather banners that sit above the hero." },
+    { "name": "stats-bar", "file": "components/puck/glu-stats-bar.tsx", "puckKey": "GLUStatsBar", "configExport": "gluStatsBarConfig", "title": "Stats Bar", "category": "trust", "description": "Up to four headline numbers on a crimson, deep crimson or gold band." },
+    { "name": "testimonial-slider", "file": "components/puck/glu-testimonial-slider.tsx", "puckKey": "GLUTestimonialSlider", "configExport": "gluTestimonialSliderConfig", "title": "Testimonial Slider", "category": "trust", "description": "Carousel of student and alumni quotes with name, program and photo." },
+    { "name": "feature-section", "file": "components/puck/glu-feature-section.tsx", "puckKey": "GLUFeatureSection", "configExport": "gluFeatureSectionConfig", "title": "Feature Section", "category": "value", "description": "Two-column text and image section; alternate the image side for rhythm." },
+    { "name": "timeline", "file": "components/puck/glu-timeline.tsx", "puckKey": "GLUTimeline", "configExport": "gluTimelineConfig", "title": "Timeline", "category": "value", "description": "Milestones or steps, each with a year, title and description." },
+    { "name": "fact-grid", "file": "components/puck/glu-fact-grid.tsx", "puckKey": "GLUFactGrid", "configExport": "gluFactGridConfig", "title": "Fact Grid", "category": "value", "description": "Label and value rows (credits, accreditation, dates) that can be bound to a datasource array." },
+    { "name": "card-grid", "file": "components/puck/glu-card-grid.tsx", "puckKey": "GLUCardGrid", "configExport": "gluCardGridConfig", "title": "Card Grid", "category": "showcase", "description": "Three- or four-column cards for programs, departments or news." },
+    { "name": "slideshow", "file": "components/puck/glu-slideshow.tsx", "puckKey": "GLUSlideshow", "configExport": "gluSlideshowConfig", "title": "Slideshow", "category": "showcase", "description": "Image slideshow for campus and program galleries, with optional autoplay." },
+    { "name": "video", "file": "components/puck/glu-video.tsx", "puckKey": "GLUVideo", "configExport": "gluVideoConfig", "title": "Video", "category": "showcase", "description": "YouTube, Vimeo or file video, full-width or inline, with a poster image." },
+    { "name": "cta-banner", "file": "components/puck/glu-cta-banner.tsx", "puckKey": "GLUCtaBanner", "configExport": "gluCtaBannerConfig", "title": "CTA Banner", "category": "convert", "description": "Closing call to action in crimson, gold or light rose." },
+    { "name": "accordion", "file": "components/puck/glu-accordion.tsx", "puckKey": "GLUAccordion", "configExport": "gluAccordionConfig", "title": "Accordion", "category": "convert", "description": "FAQ accordion for program details, admission requirements and policies." },
+    { "name": "article-section", "file": "components/puck/glu-article-section.tsx", "puckKey": "GLUArticleSection", "configExport": "gluArticleSectionConfig", "title": "Article Section", "category": "editorial", "description": "Long-form rich text in a reading column, with optional imagery." }
+  ],
+  "siteOnly": [
+    { "name": "listing", "title": "Listing", "reason": "Reads GLU's people, events and programs datasources." },
+    { "name": "person-profile", "title": "Person Profile", "reason": "Built for the counselor route template." },
+    { "name": "event-header", "title": "Event Header", "reason": "Built for the events route template." }
+  ]
+}
