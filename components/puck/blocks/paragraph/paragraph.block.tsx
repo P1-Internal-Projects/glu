@@ -1,7 +1,7 @@
 "use client";
 
 import type { ComponentConfig } from "@puckeditor/core";
-import { richtextField } from "@pantheon-systems/puck-css/fields";
+import { richtextField } from "@pantheon-systems/p1-next-sdk/blocks";
 import { defineMeta } from '@/lib/define-meta';
 import { Paragraph, type ParagraphProps } from "./paragraph";
 export type { ParagraphProps };
@@ -46,6 +46,6 @@ export const meta = defineMeta({
   description: 'Rich-text paragraph in body or lead style with size and alignment controls; use for body copy blocks.',
   categories: ["content"],
   published: true,
-  dependencies: ["@puckeditor/core","@pantheon-systems/puck-css"],
+  dependencies: ["@puckeditor/core","@pantheon-systems/p1-next-sdk"],
   registryDependencies: ["@p1/tokens","@p1/internal-rich"],
 });

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import {
   createSeoRootFields,
   DEFAULT_EDITOR_ROOT_TITLE,
-} from "@pantheon-systems/puck-css/seo";
+} from "@pantheon-systems/p1-next-sdk/blocks";
 import { PCCPageProvider } from "../pcc/pcc-page-context";
 import { SiteChrome } from "../site-chrome";
 

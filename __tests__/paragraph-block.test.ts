@@ -25,10 +25,6 @@ describe("paragraphBlock", () => {
     expect(content).toMatch(/render:\s*\(/);
   });
 
-  it("wraps editor text in ParagraphEditorText for template preview", () => {
-    expect(content).toContain("ParagraphEditorText");
-  });
-
   it("sanitizes richtext HTML for published rendering", () => {
     expect(content).toContain("sanitizeRichtextHtml");
   });

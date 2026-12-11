@@ -1,8 +1,8 @@
 /**
  * Resolving an image field that may hold either shape.
  *
- * The p1-media plugin offers two kinds of image field. A `text` field whose
- * name matches one of MEDIA_FIELD_PATTERNS gets a library picker but stores a
+ * The media library offers two kinds of image field. A `text` field whose
+ * name matches the editor's media field patterns gets a library picker but stores a
  * bare URL string, and its crop toggle is limited to "Fit in" and "Smart
  * crop". The `p1-media` field type stores an object — asset, version, alt, and
  * the crop the editor drew — and is the only one that offers "Custom…" and the
@@ -25,7 +25,7 @@
  * library assets, the fallback and this module can go.
  */
 
-import { getMediaProps, type MediaFieldValue } from "@pantheon-systems/p1-media";
+import { getMediaProps, type MediaFieldValue } from "@pantheon-systems/p1-media/server";
 
 /**
  * What a converted image field can hold: a media value, or a legacy URL.

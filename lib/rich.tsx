@@ -1,6 +1,6 @@
 import * as React from "react";
 import "./rich.css";
-import { sanitizeRichtextHtml } from "@pantheon-systems/puck-css/sanitize-richtext";
+import { sanitizeRichtextHtml } from "@pantheon-systems/p1-next-sdk/blocks";
 
 /**
  * Renders the value of a Puck `richtext` field.

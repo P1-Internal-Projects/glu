@@ -1,17 +1,16 @@
 import { createRequire } from "module";
+import { withP1 } from "@pantheon-systems/p1-next-sdk/config";
 const require = createRequire(import.meta.url);
 
-export default {
+// withP1 lets the hosted P1 editor (and no other site) frame /p1, and tells it
+// which Site it is showing.
+export default withP1({
   reactStrictMode: true,
   // Keep the cache handler out of transpilePackages: it breaks the handler's edge-runtime entry.
   cacheHandler: require.resolve("./cacheHandler.mjs"),
   cacheMaxMemorySize: 0,
-  experimental: {
-    optimizePackageImports: ["@pantheon-systems/puck-css"],
-  },
   transpilePackages: [
     "@pantheon-systems/pds-toolkit-react",
-    "@pantheon-systems/puck-css",
     "@pantheon-systems/p1-next-sdk",
   ],
   turbopack: {},
@@ -38,4 +37,4 @@ export default {
       { source: "/storybook", destination: "/storybook/index.html", permanent: false },
     ];
   },
-};
+});

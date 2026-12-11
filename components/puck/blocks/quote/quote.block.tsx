@@ -1,7 +1,7 @@
 "use client";
 
 import type { ComponentConfig } from "@puckeditor/core";
-import { richtextField } from "@pantheon-systems/puck-css/fields";
+import { richtextField } from "@pantheon-systems/p1-next-sdk/blocks";
 import { defineMeta } from '@/lib/define-meta';
 import { Quote, type QuoteProps } from "./quote";
 export type { QuoteProps };
@@ -38,6 +38,6 @@ export const meta = defineMeta({
   description: 'Simple blockquote with rich-text quote and an attribution line in standard or display scale; use for inline quotations.',
   categories: ["content"],
   published: true,
-  dependencies: ["@puckeditor/core","@pantheon-systems/puck-css"],
+  dependencies: ["@puckeditor/core","@pantheon-systems/p1-next-sdk"],
   registryDependencies: ["@p1/tokens","@p1/internal-rich"],
 });

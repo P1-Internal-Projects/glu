@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createSeoRootFields } from "@pantheon-systems/puck-css/seo";
+import { createSeoRootFields } from "@pantheon-systems/p1-next-sdk/blocks";
 import { puckRoot } from "../components/puck/root";
 
 /**

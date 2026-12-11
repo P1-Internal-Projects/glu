@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { extractDescriptors } from "@pantheon-systems/puck-css/registry-sync";
+import { extractDescriptors } from "@pantheon-systems/p1-next-sdk/registry-sync";
 import { resolve, load, ASSET_STUB_MARKER } from "../asset-stub-hooks.mjs";
 import { filterAssetStubbedDescriptors } from "../sync-puck-registry.js";
 

@@ -33,10 +33,8 @@ currently at 0.20.0.
    | Variable                   | Why                                                                     |
    | -------------------------- | ----------------------------------------------------------------------- |
    | `GLU_PROGRAM_API_BASE_URL` | Drupal site serving the academic program catalog (server-side only)     |
-   | `NEXT_PUBLIC_AGENT_URL`    | The in-editor AI chatbot's agent backend                                |
    | `PCC_SITE_ID`, `PCC_TOKEN` | Content Publisher articles (`articles/glu-ai-program`, `privacy-policy`) |
    | `NEXT_PUBLIC_SITE_URL`     | `metadataBase`; without it production drops the hreflang alternates     |
-   | `P1_SITE_URL`              | Post-login redirect origin; set per Pantheon environment                |
 
    Do not set `NEXT_PUBLIC_LD_CLIENT_ID`. Every GLU site uses the SDK's default LaunchDarkly
    environment.
@@ -50,7 +48,9 @@ currently at 0.20.0.
 
    This repo uses npm (`package-lock.json`). Don't mix in pnpm or yarn.
 
-3. Open http://localhost:3000 for the site, or http://localhost:3000/p1 for the page dashboard.
+3. Open http://localhost:3000 for the site. Pages are edited in the hosted P1 editor at
+   https://editor.p1.pantheon.io: open the Site there and enter `http://localhost:3000` under
+   **Open a local address** (Safari needs `npm run dev:https`).
 
    Additional step-by-step details are in the [P1 developer guide](https://live-p1-docs.pantheonsite.io/dev-guide/dev-guide-getting-started).
 
@@ -78,8 +78,8 @@ app/
     layout.tsx                  #   site root layout; <html lang> is the page's language
   api/pcc/                      # Content Publisher article endpoints
   p1/
-    layout.tsx                  # Root layout for the editor, auth and API routes
-    (editor)/[[...p1]]/         # Dashboard at /p1, editor at /p1/<path>
+    layout.tsx                  # Root layout for the editor page and API routes
+    (editor)/                   # Editor page at /p1, framed by the hosted P1 editor
     api/[...p1]/route.ts        # API handler for page data
     auth/[...action]/route.ts   # Login / logout callbacks
 components/puck/                # Block definitions (starter-kit blocks and glu-* components)
@@ -93,7 +93,7 @@ lib/glu-datasources.ts          # GLU events and people datasources
 lib/glu-programs.ts             # Academic programs from Drupal
 lib/locales.ts                  # The locales the site serves
 cacheHandler.mjs                # Next.js cache handler (see "Caching" below)
-proxy.ts                        # Locale routing (never touches /p1 or auth)
+proxy.ts                        # Locale routing (never touches /p1)
 i18n/                           # Translation glossary, see i18n/README.md
 scripts/                        # Admin scripts against the P1 API (see below)
 stories/                        # Storybook stories

@@ -1,4 +1,4 @@
-import type { RemoteDatasourceDefinition } from "@pantheon-systems/puck-css/server";
+import type { RemoteDatasourceDefinition } from "@pantheon-systems/p1-next-sdk/server";
 import { GLU_COLLECTION_DATASOURCES } from "./glu-datasources";
 import { PROGRAM_DATASOURCE, PROGRAMS_DATASOURCE } from "./glu-programs";
 

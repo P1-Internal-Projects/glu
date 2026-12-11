@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
-import type { ResolvedItem } from "@pantheon-systems/puck-css/fields";
+import type { ResolvedItem } from "@pantheon-systems/p1-next-sdk/blocks";
 import { GLUProgramCards } from "../components/puck/glu-program-cards";
 import { GLUListingSection } from "../components/puck/glu-listing";
 

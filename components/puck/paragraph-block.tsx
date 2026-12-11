@@ -1,8 +1,7 @@
 "use client";
 import { type ReactNode, isValidElement } from "react";
-import { richtextField } from "@pantheon-systems/puck-css/fields";
+import { richtextField } from "@pantheon-systems/p1-next-sdk/blocks";
 import { blockPaddingClass } from "./block-padding";
-import { ParagraphEditorText } from "./paragraph-editor-text";
 import { sanitizeRichtextHtml } from "./sanitize-richtext";
 import { bodyCopyStyle, proseVars } from "../../design-system/components/body-copy";
 
@@ -18,11 +17,11 @@ export const paragraphBlock = {
   defaultProps: {
     text: "Add your copy here. You can use multiple lines.",
   },
-  render: ({ text, id }: { text?: string | ReactNode; id: string }) => {
+  render: ({ text }: { text?: string | ReactNode; id?: string }) => {
     if (isValidElement(text)) {
       return (
         <div className={`${blockPaddingClass} prose max-w-prose`} style={{ ...bodyCopyStyle, ...proseVars }}>
-          <ParagraphEditorText text={text} id={id} />
+          {text}
         </div>
       );
     }

@@ -12,7 +12,7 @@
  * 500s because a third-party CMS was slow is not.
  */
 
-import type { RemoteDatasourceDefinition, RemoteDatasourceFetcher } from "@pantheon-systems/puck-css/server";
+import type { RemoteDatasourceDefinition, RemoteDatasourceFetcher } from "@pantheon-systems/p1-next-sdk/server";
 import { CAMPUS_BANNER_URL } from "./glu-assets";
 
 export const PROGRAMS_DATASOURCE_ID = "gluPrograms";

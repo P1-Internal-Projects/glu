@@ -1,4 +1,4 @@
-import type { RemoteDatasourceFetcher } from "@pantheon-systems/puck-css/server";
+import type { RemoteDatasourceFetcher } from "@pantheon-systems/p1-next-sdk/server";
 import { CONTENT_PUBLISHER_FETCHERS } from "./content-publisher";
 import { GLU_COLLECTION_FETCHERS } from "./glu-datasources";
 import { PROGRAM_FETCHER, PROGRAMS_FETCHER } from "./glu-programs";

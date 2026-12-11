@@ -1,5 +1,5 @@
-import "@puckeditor/core/puck.css";
-import { pages } from "./[[...p1]]/p1-pages";
+import { createP1EditorLayout } from "@pantheon-systems/p1-next-sdk/server";
+import Editor from "./editor";
 
 // The editor renders from this layout, NOT the page. The (editor) group is a
 // static segment, so this layout survives navigation between /p1/<pageA> and
@@ -10,4 +10,4 @@ import { pages } from "./[[...p1]]/p1-pages";
 // what keeps the editor off sibling routes: a future page like /p1/settings
 // lives outside the group and never renders the editor. Add such pages as
 // siblings of (editor), not inside it.
-export default pages.Layout;
+export default createP1EditorLayout(Editor);

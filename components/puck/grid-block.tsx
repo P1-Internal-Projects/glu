@@ -1,4 +1,4 @@
-import { Connectable, type ConnectedItem } from "@pantheon-systems/puck-css/connectable";
+import { Connectable, type ConnectedItem } from "@pantheon-systems/p1-next-sdk/blocks";
 import { blockPaddingClass } from "./block-padding";
 
 function CardGrid({

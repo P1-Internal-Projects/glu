@@ -24,9 +24,7 @@
 import { register } from "node:module";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { P1Client } from "@pantheon-systems/css-client";
-import type { Branch } from "@pantheon-systems/css-client";
-import { extractDescriptors, syncComponentRegistryWriteOnly } from "@pantheon-systems/puck-css/registry-sync";
+import { P1Client, type Branch, extractDescriptors, syncComponentRegistryWriteOnly } from "@pantheon-systems/p1-next-sdk/registry-sync";
 import { ASSET_STUB_MARKER } from "./asset-stub-hooks.mjs";
 
 export interface ValidatedEnv {

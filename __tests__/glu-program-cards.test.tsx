@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import type { ResolvedItem } from "@pantheon-systems/puck-css/fields";
+import type { ResolvedItem } from "@pantheon-systems/p1-next-sdk/blocks";
 import { GLUProgramCards } from "../components/puck/glu-program-cards";
 
 /**

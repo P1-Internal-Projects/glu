@@ -8,12 +8,12 @@ vi.mock("@pantheon-systems/cpub-react-sdk/server", () => ({
 }));
 
 // We need to mock the user-remote-datasource-store since loadRemoteDatasourceContext uses it
-vi.mock("@pantheon-systems/puck-css/server", async (importOriginal) => {
+vi.mock("@pantheon-systems/p1-next-sdk/server", async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return actual;
 });
 
-import type { RemoteDatasourceFetcherParams } from "@pantheon-systems/puck-css/server";
+import type { RemoteDatasourceFetcherParams } from "@pantheon-systems/p1-next-sdk/server";
 import { REMOTE_DATASOURCE_FETCHERS } from "../lib/remote-datasource-fetchers";
 
 const { PCCConvenienceFunctions } = await import(

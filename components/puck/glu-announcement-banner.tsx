@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { createUsePuck, type ComponentConfig } from "@puckeditor/core";
+import type { ComponentConfig } from "@puckeditor/core";
+import { createUsePuck } from "@pantheon-systems/p1-next-sdk/blocks";
 import { colors, typography, spacing, radii, layout } from "../../design-system/tokens";
 import { buttonLabelAi, imageAi, linkAi } from "../../lib/ai-hints";
 import { resolveMediaImage, type MediaImageValue } from "../../lib/media-image";

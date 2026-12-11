@@ -1,6 +1,6 @@
 "use client";
 
-import { createDataListBlock } from "@pantheon-systems/puck-css/fields";
+import { createDataListBlock } from "@pantheon-systems/p1-next-sdk/blocks";
 import { blockPaddingClass } from "../block-padding";
 
 const baseDataList = createDataListBlock({

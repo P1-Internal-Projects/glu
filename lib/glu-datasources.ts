@@ -12,8 +12,8 @@
  * fetcher needing to know which page it is being resolved for.
  */
 
-import type { RemoteDatasourceFetcher } from "@pantheon-systems/puck-css/server";
-import type { RemoteDatasourceDefinition } from "@pantheon-systems/puck-css/server";
+import type { RemoteDatasourceFetcher } from "@pantheon-systems/p1-next-sdk/server";
+import type { RemoteDatasourceDefinition } from "@pantheon-systems/p1-next-sdk/server";
 import { readCollection } from "./glu-collections";
 import { resolveMediaImage, type MediaImageValue } from "./media-image";
 

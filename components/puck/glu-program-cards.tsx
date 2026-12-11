@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { ResolvedItem, LayoutProps } from "@pantheon-systems/puck-css/fields";
+import type { ResolvedItem, LayoutProps } from "@pantheon-systems/p1-next-sdk/blocks";
 import { colors, radii, shadows, spacing, typography } from "../../design-system/tokens";
 
 /**

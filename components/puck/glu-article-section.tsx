@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { DropZone } from "@puckeditor/core";
 import type { ComponentConfig, Slot } from "@puckeditor/core";
 import { Section, type LegacySectionBackground } from "../../design-system/components/section";
 import { Container } from "../../design-system/components/container";
@@ -84,17 +83,17 @@ const BODY_BLOCKS = [
  * replaces it with the raw array from stored data and rendering it throws
  * "Element type is invalid … got: array", taking the whole editor down.
  *
- * A slot is a DropZone with its zone preset (see Puck's `SlotComponent` type),
- * so naming the zone renders the same children. That is the fallback: the
- * public render takes the component Puck supplies, the editor falls back to
- * the zone, and neither surface can crash on the other's shape.
+ * The built-in editor's fallback was a DropZone naming the slot's zone. The
+ * hosted P1 editor runs its own copy of Puck, and a block may only reach Puck
+ * through the SDK, which exports no DropZone. So anything that is not a slot
+ * component renders nothing rather than crashing the editor.
  */
-function SlotBody({ slot, zone }: { slot: unknown; zone: string }) {
+function SlotBody({ slot }: { slot: unknown; zone: string }) {
   if (typeof slot === "function") {
     const Body = slot as React.ComponentType;
     return <Body />;
   }
-  return <DropZone zone={zone} />;
+  return null;
 }
 
 export function GLUArticleSectionComponent({

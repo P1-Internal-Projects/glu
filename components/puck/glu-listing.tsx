@@ -1,11 +1,11 @@
 "use client";
 
 import React from "react";
-import { createDataListBlock } from "@pantheon-systems/puck-css/fields";
+import { createDataListBlock } from "@pantheon-systems/p1-next-sdk/blocks";
 import type {
   ResolvedItem,
   LayoutProps,
-} from "@pantheon-systems/puck-css/fields";
+} from "@pantheon-systems/p1-next-sdk/blocks";
 import {
   colors,
   radii,

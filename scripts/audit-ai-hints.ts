@@ -11,8 +11,9 @@
 import { register } from "node:module";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { extractDescriptors } from "@pantheon-systems/puck-css/registry-sync";
-import type { SerializedField } from "@pantheon-systems/puck-css/registry-sync";
+import { extractDescriptors } from "@pantheon-systems/p1-next-sdk/registry-sync";
+/** One field descriptor as extractDescriptors returns it. */
+type SerializedField = ReturnType<typeof extractDescriptors>[number]["fields"][number];
 
 register(pathToFileURL(path.resolve("scripts/fast-json-patch-hook.mjs")).href);
 register(pathToFileURL(path.resolve("scripts/asset-stub-hooks.mjs")).href);
