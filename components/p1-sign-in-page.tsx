@@ -10,7 +10,7 @@ export function P1SignInPage() {
   const { login, isLoading, error } = useP1Auth();
 
   return (
-    <div className={styles.surface}>
+    <div className={styles.surface} data-testid="p1-editor-sign-in-gate">
       <div className={styles.inner}>
         <P1Lockup />
 
