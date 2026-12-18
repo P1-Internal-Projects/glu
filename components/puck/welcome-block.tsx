@@ -7,11 +7,15 @@ export const welcomeBlock = {
     instructions: "Starter-kit welcome screen. Never place on a GLU page.",
   },
   fields: {
-    heading: { type: "text" as const, label: "Heading (signed out)" },
-    description: { type: "textarea" as const, label: "Description (signed out)" },
+    heading: { type: "text" as const, label: "Heading (signed out)", metadata: { search: { index: true } } },
+    description: {
+      type: "textarea" as const,
+      label: "Description (signed out)",
+      metadata: { search: { index: true } },
+    },
     ctaLabel: { type: "text" as const, label: "Primary button label (signed out)" },
     ctaHref: { type: "text" as const, label: "Primary button link (signed out)" },
-    footnote: { type: "textarea" as const, label: "Footnote (signed out)" },
+    footnote: { type: "textarea" as const, label: "Footnote (signed out)", metadata: { search: { index: true } } },
     loggedInHeading: { type: "text" as const, label: "Heading (signed in)" },
     loggedInDescription: { type: "textarea" as const, label: "Description (signed in)" },
     loggedInCtaLabel: { type: "text" as const, label: "Primary button label (signed in)" },
