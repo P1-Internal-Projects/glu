@@ -55,7 +55,7 @@ export function GLULocaleSwitcher() {
           gap: spacing[2],
           background: "transparent",
           border: "1px solid rgba(255,255,255,0.35)",
-          borderRadius: radii.full,
+          borderRadius: radii.pill,
           color: colors.white,
           fontFamily: typography.fontBody,
           fontSize: typography.sizeSm,

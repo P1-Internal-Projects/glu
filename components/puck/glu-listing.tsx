@@ -263,7 +263,7 @@ function EventCard({
                 textTransform: "uppercase",
                 color: colors.crimson,
                 backgroundColor: colors.rose,
-                borderRadius: radii.full,
+                borderRadius: radii.pill,
                 padding: `${spacing[1]} ${spacing[3]}`,
               }}
             >

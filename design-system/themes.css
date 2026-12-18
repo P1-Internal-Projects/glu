@@ -1,0 +1,125 @@
+/* Demo themes: whole-site reskins with no component changes.
+ *
+ * Every GLU component reads its colours, faces, corner radii, shadows and
+ * spacing through the --glu-* variables (see design-system/tokens.ts), and the P1
+ * library blocks follow through app/p1-theme.css. So a theme is nothing but a
+ * block of variable overrides, applied by setting data-theme on <html>
+ * (components/theme-switcher.tsx). No attribute means the GLU brand as shipped,
+ * from design-system/globals.css.
+ *
+ * The token names are GLU's ("crimson", "gold"): they name roles in the
+ * design, not the hue a theme gives them. crimson is the primary brand surface
+ * (nav, footer, heroes), gold the accent (CTAs, highlights), accent-red links.
+ *
+ * :root[data-theme] outranks both :root in globals.css and the next/font class
+ * on <html>, so these win regardless of stylesheet order.
+ */
+
+/* Lakeshore: a full rebrand into a modern, product-like voice. Navy and lake
+   teal, Space Grotesk headings tightly tracked, big soft corners and shadows,
+   a slightly more compact rhythm. */
+:root[data-theme="lakeshore"] {
+  --glu-crimson: #0b3c5d;
+  --glu-crimson-dark: #072a42;
+  --glu-crimson-light: #1d5f8a;
+  --glu-accent-red: #1478a6;
+  --glu-gold: #2bb3a3;
+  --glu-gold-dark: #1f8f82;
+  --glu-gold-light: #5fd3c4;
+  --glu-off-white: #f3f8fb;
+  --glu-rose: #e3f0f7;
+  --glu-dark: #0a1a26;
+  --glu-muted: #4a5d6b;
+  --glu-border: #d3e2ec;
+
+  --font-heading: var(--font-space-grotesk), var(--font-body);
+  --glu-heading-tracking: -0.02em;
+
+  --glu-radius-sm: 0.5rem;
+  --glu-radius-md: 0.75rem;
+  --glu-radius-lg: 1.25rem;
+  --glu-radius-xl: 1.5rem;
+  --glu-radius-2xl: 2rem;
+
+  --glu-shadow-sm: 0 2px 6px color-mix(in srgb, var(--glu-crimson) 10%, transparent);
+  --glu-shadow-md: 0 10px 30px color-mix(in srgb, var(--glu-crimson) 14%, transparent);
+  --glu-shadow-lg: 0 20px 50px color-mix(in srgb, var(--glu-crimson) 18%, transparent);
+  --glu-shadow-xl: 0 30px 70px color-mix(in srgb, var(--glu-crimson) 22%, transparent);
+
+  --glu-density: 0.85;
+}
+
+/* Evergreen: an editorial, poster-like voice. Forest green and mustard, Oswald
+   headings in tracked capitals, every corner square (buttons and chips too),
+   flat surfaces with no shadows, and much more air between sections. Avatars
+   and dots stay round. */
+:root[data-theme="evergreen"] {
+  --glu-crimson: #1f4d3a;
+  --glu-crimson-dark: #143528;
+  --glu-crimson-light: #2e6b52;
+  --glu-accent-red: #2f7a55;
+  --glu-gold: #d4a72c;
+  --glu-gold-dark: #b08820;
+  --glu-gold-light: #e9c55a;
+  --glu-off-white: #f4f1e8;
+  --glu-rose: #e9e4d4;
+  --glu-dark: #0f1f17;
+  --glu-muted: #4b5e53;
+  --glu-border: #0f1f17;
+
+  --font-heading: var(--font-oswald), var(--font-body);
+  --glu-heading-case: uppercase;
+  --glu-heading-tracking: 0.04em;
+
+  --glu-radius-sm: 0;
+  --glu-radius-md: 0;
+  --glu-radius-lg: 0;
+  --glu-radius-xl: 0;
+  --glu-radius-2xl: 0;
+  --glu-radius-pill: 0;
+
+  --glu-shadow-sm: none;
+  --glu-shadow-md: none;
+  --glu-shadow-lg: none;
+  --glu-shadow-xl: none;
+
+  --glu-density: 1.3;
+}
+
+/* High Contrast: an accessibility theme. Atkinson Hyperlegible throughout,
+   black grounds, yellow accents, pure black text and hard borders, no soft
+   shadows, near-square controls and a little more room around everything. */
+:root[data-theme="contrast"] {
+  --glu-crimson: #000000;
+  --glu-crimson-dark: #000000;
+  --glu-crimson-light: #1a1a1a;
+  --glu-accent-red: #0b3d91;
+  --glu-gold: #ffd400;
+  --glu-gold-dark: #e6bf00;
+  --glu-gold-light: #ffe866;
+  --glu-white: #ffffff;
+  --glu-off-white: #ffffff;
+  --glu-rose: #f2f2f2;
+  --glu-dark: #000000;
+  --glu-muted: #222222;
+  --glu-border: #000000;
+  --glu-error: #b00020;
+  --glu-success: #0b6b2e;
+
+  --font-heading: var(--font-atkinson), var(--font-body);
+  --font-body: var(--font-atkinson), Arial, sans-serif;
+
+  --glu-radius-sm: 2px;
+  --glu-radius-md: 2px;
+  --glu-radius-lg: 4px;
+  --glu-radius-xl: 4px;
+  --glu-radius-2xl: 4px;
+  --glu-radius-pill: 4px;
+
+  --glu-shadow-sm: none;
+  --glu-shadow-md: none;
+  --glu-shadow-lg: none;
+  --glu-shadow-xl: none;
+
+  --glu-density: 1.1;
+}

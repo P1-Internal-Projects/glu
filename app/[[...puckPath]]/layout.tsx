@@ -1,6 +1,7 @@
 import "../styles.css";
 import type { Metadata } from "next";
 import { HtmlShell } from "../../components/html-shell";
+import { THEME_INIT_SCRIPT, ThemeSwitcher } from "../../components/theme-switcher";
 import { DEFAULT_LOCALE } from "../../lib/locales";
 import { published } from "../published-pages";
 
@@ -44,5 +45,15 @@ export default async function SiteLayout({
   params: Promise<{ puckPath?: string[] }>;
 }) {
   const lang = (await published.getDocumentLanguage({ params })) ?? DEFAULT_LOCALE;
-  return <HtmlShell lang={lang}>{children}</HtmlShell>;
+  return (
+    <HtmlShell lang={lang}>
+      {/* Demo theme switcher: published pages only, never the editor. */}
+      {/* A plain inline script, not next/script: beforeInteractive only queues
+          inline code for Next's runtime, which runs after first paint, so a
+          saved theme would flash the default first. This runs as it parses. */}
+      <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      {children}
+      <ThemeSwitcher />
+    </HtmlShell>
+  );
 }

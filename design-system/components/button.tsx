@@ -65,7 +65,7 @@ export function Button({
     justifyContent: "center",
     fontFamily: typography.fontBody,
     fontWeight: typography.weightSemibold,
-    borderRadius: radii.full,
+    borderRadius: radii.pill,
     cursor: "pointer",
     textDecoration: "none",
     lineHeight: typography.lineHeightTight,

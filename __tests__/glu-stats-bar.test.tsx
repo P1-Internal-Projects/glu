@@ -8,19 +8,19 @@ const html = (background: GLUStatsBarProps["background"]) =>
 
 describe("GLUStatsBar backgrounds", () => {
   it.each([
-    ["crimson", "#8B0015"],
-    ["navy", "#8B0015"], // legacy stored value — still renders crimson
-    ["crimsonDark", "#6B0010"],
-    ["gold", "#C8922A"],
-    ["white", "#ffffff"],
-  ] as const)("%s renders %s behind the whole bar", (background, hex) => {
-    expect(html(background)).toContain(`<section style="background-color:${hex}`);
+    ["crimson", "var(--glu-crimson)"],
+    ["navy", "var(--glu-crimson)"], // legacy stored value — still renders crimson
+    ["crimsonDark", "var(--glu-crimson-dark)"],
+    ["gold", "var(--glu-gold)"],
+    ["white", "var(--glu-white)"],
+  ] as const)("%s renders %s behind the whole bar", (background, token) => {
+    expect(html(background)).toContain(`<section style="background-color:${token}`);
   });
 
   it("puts dark text on gold, where white would fail contrast", () => {
     const out = html("gold");
-    expect(out).toContain("color:#6B0010"); // numbers
-    expect(out).toContain("color:#1A0505"); // labels and heading
+    expect(out).toContain("color:var(--glu-crimson-dark)"); // numbers
+    expect(out).toContain("color:var(--glu-dark)"); // labels and heading
   });
 
   it("draws no separate box behind each number", () => {

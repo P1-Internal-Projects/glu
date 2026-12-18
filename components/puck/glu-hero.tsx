@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import type { ComponentConfig } from "@puckeditor/core";
 import { Button } from "../../design-system/components/button";
-import { colors, typography, spacing } from "../../design-system/tokens";
+import { colors, typography, spacing, tint } from "../../design-system/tokens";
 import { buttonLabelAi, imageAi } from "../../lib/ai-hints";
 import { CAMPUS_BANNER_URL } from "../../lib/glu-assets";
 import { resolveMediaImage, type MediaImageValue } from "../../lib/media-image";
@@ -28,7 +28,7 @@ export type GLUHeroProps = {
   layout?: GLUHeroLayout;
 };
 
-const crimson = (a: number) => `rgba(139,0,21,${a})`;
+const crimson = (a: number) => tint(colors.crimson, a);
 
 const HERO_CSS = `
   .glu-hero-panel {
@@ -36,7 +36,7 @@ const HERO_CSS = `
     left: 8%; top: 0; bottom: 0;
     width: 500px;
     margin-bottom: 30px;
-    background: rgba(139,0,21,0.8);
+    background: ${tint(colors.crimson, 0.8)};
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     display: flex;

@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import type { ComponentConfig } from "@puckeditor/core";
-import { colors, typography, spacing, radii } from "../../design-system/tokens";
+import { colors, typography, spacing, radii, tint } from "../../design-system/tokens";
 import { imageAi } from "../../lib/ai-hints";
 import { CAMPUS_BANNER_URL } from "../../lib/glu-assets";
 import { resolveMediaImage, type MediaImageValue } from "../../lib/media-image";
@@ -132,7 +132,7 @@ export function GLUSlideshowComponent({ slides, autoPlay, interval, height }: GL
               position: "absolute",
               inset: 0,
               background:
-                "linear-gradient(to top, rgba(26,5,5,0.85) 0%, rgba(26,5,5,0.4) 50%, rgba(26,5,5,0.1) 100%)",
+                `linear-gradient(to top, ${tint(colors.dark, 0.85)} 0%, ${tint(colors.dark, 0.4)} 50%, ${tint(colors.dark, 0.1)} 100%)`,
             }}
           />
         </div>
@@ -195,7 +195,7 @@ export function GLUSlideshowComponent({ slides, autoPlay, interval, height }: GL
               width: 44,
               height: 44,
               borderRadius: radii.full,
-              background: "rgba(139,0,21,0.75)",
+              background: tint(colors.crimson, 0.75),
               border: `1px solid rgba(255,255,255,0.25)`,
               color: colors.white,
               fontSize: "1.25rem",
@@ -220,7 +220,7 @@ export function GLUSlideshowComponent({ slides, autoPlay, interval, height }: GL
               width: 44,
               height: 44,
               borderRadius: radii.full,
-              background: "rgba(139,0,21,0.75)",
+              background: tint(colors.crimson, 0.75),
               border: `1px solid rgba(255,255,255,0.25)`,
               color: colors.white,
               fontSize: "1.25rem",
@@ -282,7 +282,7 @@ export function GLUSlideshowComponent({ slides, autoPlay, interval, height }: GL
           letterSpacing: "0.08em",
           background: "rgba(0,0,0,0.3)",
           padding: `${spacing[1]} ${spacing[3]}`,
-          borderRadius: radii.full,
+          borderRadius: radii.pill,
           backdropFilter: "blur(4px)",
         }}
       >

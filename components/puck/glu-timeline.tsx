@@ -5,7 +5,7 @@ import type { ComponentConfig, RichText } from "@puckeditor/core";
 import { Section } from "../../design-system/components/section";
 import { Container } from "../../design-system/components/container";
 import { Eyebrow } from "../../design-system/components/typography";
-import { colors, typography, spacing, radii } from "../../design-system/tokens";
+import { colors, typography, spacing, radii, tint } from "../../design-system/tokens";
 import { richTextProps } from "./rich-text-props";
 import { EYEBROW_AI } from "../../lib/ai-hints";
 
@@ -82,7 +82,7 @@ function TimelineEntry({ item, index, isLast }: EntryProps) {
             style={{
               width: 2,
               flexGrow: 1,
-              background: `linear-gradient(to bottom, ${colors.crimson}, ${colors.crimson}33)`,
+              background: `linear-gradient(to bottom, ${colors.crimson}, ${tint(colors.crimson, 0.2)})`,
               marginTop: spacing[2],
               minHeight: 40,
             }}

@@ -5,6 +5,12 @@ type GLULogoProps = {
   width?: number;
 };
 
+// The mark is set in GLU's brand faces, never the theme's heading and body
+// roles: a demo theme (design-system/themes.css) reskins the site but the logo
+// and wordmark stay the same.
+const BRAND_DISPLAY = "var(--font-playfair, 'Playfair Display'), Georgia, serif";
+const BRAND_SANS = "var(--font-inter, Inter), 'Helvetica Neue', Arial, sans-serif";
+
 export function GLULogo({ color = "currentColor", width = 200 }: GLULogoProps) {
   const height = Math.round(width * (80 / 340));
 
@@ -46,7 +52,7 @@ export function GLULogo({ color = "currentColor", width = 200 }: GLULogoProps) {
         x="30"
         y="57"
         textAnchor="middle"
-        fontFamily="var(--font-heading), 'Playfair Display', Georgia, serif"
+        fontFamily={BRAND_DISPLAY}
         fontSize="38"
         fontWeight="900"
         fill={color}
@@ -62,7 +68,7 @@ export function GLULogo({ color = "currentColor", width = 200 }: GLULogoProps) {
       <text
         x="82"
         y="40"
-        fontFamily="var(--font-heading), 'Playfair Display', Georgia, serif"
+        fontFamily={BRAND_DISPLAY}
         fontSize="27"
         fontWeight="700"
         letterSpacing="2"
@@ -79,7 +85,7 @@ export function GLULogo({ color = "currentColor", width = 200 }: GLULogoProps) {
       <text
         x="82"
         y="66"
-        fontFamily="var(--font-body), Inter, 'Helvetica Neue', Arial, sans-serif"
+        fontFamily={BRAND_SANS}
         fontSize="10"
         fontWeight="700"
         letterSpacing="6.5"

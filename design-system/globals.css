@@ -16,9 +16,6 @@
   --glu-error: #c0392b;
   --glu-success: #1a7a4a;
 
-  /* Typography */
-  --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-body: Inter, 'Helvetica Neue', Arial, sans-serif;
 
   /* Spacing */
   --glu-container-max: 1200px;
@@ -30,12 +27,40 @@
   --glu-radius-md: 0.375rem;
   --glu-radius-lg: 0.5rem;
   --glu-radius-xl: 0.75rem;
+  --glu-radius-2xl: 1rem;
+  --glu-radius-pill: 9999px;
   --glu-radius-full: 9999px;
 
+  /* Treatments a theme can change: overall spacing density, and how text set
+     in the heading face is cased and tracked. */
+  --glu-density: 1;
+  --glu-heading-case: none;
+  --glu-heading-tracking: normal;
+
   /* Shadows */
-  --glu-shadow-sm: 0 1px 3px rgba(139,0,21,0.08);
-  --glu-shadow-md: 0 4px 12px rgba(139,0,21,0.12);
-  --glu-shadow-lg: 0 8px 24px rgba(139,0,21,0.16);
+  /* Shadows are tinted with the brand colour, so they follow a theme's crimson. */
+  --glu-shadow-sm: 0 1px 3px color-mix(in srgb, var(--glu-crimson) 8%, transparent);
+  --glu-shadow-md: 0 4px 12px color-mix(in srgb, var(--glu-crimson) 12%, transparent);
+  --glu-shadow-lg: 0 8px 24px color-mix(in srgb, var(--glu-crimson) 16%, transparent);
+  --glu-shadow-xl: 0 16px 48px color-mix(in srgb, var(--glu-crimson) 20%, transparent);
+}
+
+/* Typography. next/font loads GLU's two brand faces into --font-playfair and
+   --font-inter on <html> (components/html-shell.tsx). The roles below are what
+   components read and what a theme may repoint; the logo reads the brand faces
+   directly, so it never changes with a theme. The fallbacks cover anywhere
+   next/font doesn't run, such as Storybook. */
+:root {
+  --font-heading: var(--font-playfair, 'Playfair Display'), Georgia, 'Times New Roman', serif;
+  --font-body: var(--font-inter, Inter), 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Text set in the heading face takes the theme's heading treatment. Components
+   set the face inline (fontFamily: typography.fontHeading), so this matches on
+   that; an element that sets its own case or tracking inline keeps it. */
+[style*="--font-heading"] {
+  text-transform: var(--glu-heading-case);
+  letter-spacing: var(--glu-heading-tracking);
 }
 
 *, *::before, *::after {

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
-import { colors, typography } from "../../design-system/tokens";
+import { colors, palette, typography } from "../../design-system/tokens";
 
 const meta: Meta = { title: "Foundations/Colors" };
 export default meta;
@@ -50,44 +50,44 @@ export const Palette: Story = {
       <SwatchGrid
         title="Primary — Crimson"
         swatches={[
-          { name: "Crimson", tokenPath: "colors.crimson", hex: colors.crimson },
-          { name: "Crimson Dark", tokenPath: "colors.crimsonDark", hex: colors.crimsonDark },
-          { name: "Crimson Light", tokenPath: "colors.crimsonLight", hex: colors.crimsonLight },
+          { name: "Crimson", tokenPath: "colors.crimson", hex: palette.crimson },
+          { name: "Crimson Dark", tokenPath: "colors.crimsonDark", hex: palette.crimsonDark },
+          { name: "Crimson Light", tokenPath: "colors.crimsonLight", hex: palette.crimsonLight },
         ]}
       />
       <SwatchGrid
         title="Accent — Gold"
         swatches={[
-          { name: "Gold", tokenPath: "colors.gold", hex: colors.gold },
-          { name: "Gold Dark", tokenPath: "colors.goldDark", hex: colors.goldDark },
-          { name: "Gold Light", tokenPath: "colors.goldLight", hex: colors.goldLight },
+          { name: "Gold", tokenPath: "colors.gold", hex: palette.gold },
+          { name: "Gold Dark", tokenPath: "colors.goldDark", hex: palette.goldDark },
+          { name: "Gold Light", tokenPath: "colors.goldLight", hex: palette.goldLight },
         ]}
       />
       <SwatchGrid
         title="Secondary"
-        swatches={[{ name: "Accent Red", tokenPath: "colors.accentRed", hex: colors.accentRed }]}
+        swatches={[{ name: "Accent Red", tokenPath: "colors.accentRed", hex: palette.accentRed }]}
       />
       <SwatchGrid
         title="Neutrals & surfaces"
         swatches={[
-          { name: "White", tokenPath: "colors.white", hex: colors.white },
-          { name: "Off White", tokenPath: "colors.offWhite", hex: colors.offWhite },
-          { name: "Light Rose", tokenPath: "colors.rose", hex: colors.rose },
-          { name: "Border", tokenPath: "colors.border", hex: colors.border },
+          { name: "White", tokenPath: "colors.white", hex: palette.white },
+          { name: "Off White", tokenPath: "colors.offWhite", hex: palette.offWhite },
+          { name: "Light Rose", tokenPath: "colors.rose", hex: palette.rose },
+          { name: "Border", tokenPath: "colors.border", hex: palette.border },
         ]}
       />
       <SwatchGrid
         title="Text"
         swatches={[
-          { name: "Dark (body/headings)", tokenPath: "colors.dark", hex: colors.dark },
-          { name: "Muted", tokenPath: "colors.muted", hex: colors.muted },
+          { name: "Dark (body/headings)", tokenPath: "colors.dark", hex: palette.dark },
+          { name: "Muted", tokenPath: "colors.muted", hex: palette.muted },
         ]}
       />
       <SwatchGrid
         title="Status"
         swatches={[
-          { name: "Success", tokenPath: "colors.success", hex: colors.success },
-          { name: "Error", tokenPath: "colors.error", hex: colors.error },
+          { name: "Success", tokenPath: "colors.success", hex: palette.success },
+          { name: "Error", tokenPath: "colors.error", hex: palette.error },
         ]}
       />
       <p style={{ maxWidth: 640, fontSize: "0.8125rem", color: colors.muted, marginTop: 8 }}>
